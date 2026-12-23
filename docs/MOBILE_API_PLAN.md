@@ -322,8 +322,11 @@ in the app plan, §6):
 
 - `POST /api/v1/strava/authorize` returns Strava's **mobile** authorize URL with a
   signed `state` (`Rails.application.message_verifier(:strava_state)`, 10 min, bound to
-  the user) and a redirect to the app's universal link. The app opens it with
-  `openAuthSessionAsync`.
+  the user) and `redirect_uri=https://<APP_HOST>/auth/strava_mobile_callback`. Strava
+  only redirects to its app's callback domain (this site), so that page forwards
+  `code`, `state`, `scope` and `error` to `brokenwheels://strava-callback` without
+  touching them. The app opens the URL with `openAuthSessionAsync` and waits for that
+  scheme. The `redirect_uri` the app posts is ignored.
 - The app posts the code: `POST /api/v1/strava/callback {code, state}`. Rails exchanges
   it with the existing `StravaService` (the client secret never ships in the app),
   upserts `strava_tokens`, and enqueues the first `SyncStravaActivitiesJob`.
@@ -447,7 +450,8 @@ Additions that the app plan asked for, now part of this plan:
   |---|---|
   | `CDN_HOST` | Image URLs on the CDN (unset: the app's own host) |
   | `MOBILE_MIN_SUPPORTED_VERSION` | Forcing old builds to update (unset: every build allowed) |
-  | `STRAVA_MOBILE_REDIRECT_URI` | Strava connect from the app (unset: the web callback) |
+  | `APP_HOST` | Host of Strava's redirect for the app, `/auth/strava_mobile_callback` (unset: the host the API was called on); also email links |
+  | `STRAVA_MOBILE_REDIRECT_URI` | Only adds its path to the universal links / app links files; Strava connect no longer reads it |
   | `EXPO_ACCESS_TOKEN` | Expo push, if the Expo project requires it |
   | `IOS_APP_IDS`, `ANDROID_APP_PACKAGE`, `ANDROID_SHA256_CERT_FINGERPRINTS` | Universal links / app links (unset: 404) |
   | `PRIVACY_POLICY_URL`, `TERMS_URL`, `DELETE_ACCOUNT_URL` | Override the legal links returned by `GET /api/v1/config` (default: `https://mandakeru-labs.com/broken-wheels/privacy`, `/terms` and `/delete-account`) |

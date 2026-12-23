@@ -25,6 +25,8 @@ Rails.application.routes.draw do
   post   "/auth/strava",          to: "oauth#connect",     as: :auth_strava
   get    "/auth/strava/callback", to: "oauth#callback",   as: :auth_strava_callback
   delete "/auth/strava",          to: "oauth#disconnect", as: :disconnect_strava
+  # Strava's redirect for the mobile app: hands the code over to the app.
+  get    "/auth/strava_mobile_callback", to: "strava_mobile_callbacks#show", as: :auth_strava_mobile_callback
 
   get "achievements", to: "achievements#index", as: :achievements
   get "integrations", to: "integrations#index", as: :integrations

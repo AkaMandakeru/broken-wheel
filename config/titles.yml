@@ -48,3 +48,29 @@ august_legend_2026:
   name:
     en: "August Legend 2026"
     pt: "Lenda de Agosto 2026"
+
+# --- Season 12 · Verão de Conquistas (December 2026) -------------------------
+summer_runner:
+  name:
+    en: "Summer Runner"
+    pt: "Corredor de Verão"
+
+holiday_runner:
+  name:
+    en: "Holiday Runner"
+    pt: "Corredor das Festas"
+
+summer_of_achievements_champion:
+  name:
+    en: "Summer of Achievements Champion"
+    pt: "Campeão do Verão de Conquistas"
+
+s12_summer_finisher:
+  name:
+    en: "Summer Conqueror"
+    pt: "Conquistador do Verão"
+
+s12_christmas_runner:
+  name:
+    en: "Christmas Runner"
+    pt: "Corredor Natalino"

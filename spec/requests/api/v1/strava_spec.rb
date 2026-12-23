@@ -29,9 +29,20 @@ RSpec.describe "API v1 Strava", type: :request do
   path "/api/v1/strava/authorize" do
     post "Start linking Strava" do
       tags "Strava"
-      description "Open `authorize_url` with an auth session. Strava redirects to the app with `code`, `scope` " \
-                  "and `state`; post them to /api/v1/strava/callback within 10 minutes."
+      description "Open `authorize_url` with an auth session. Strava redirects to /auth/strava_mobile_callback, " \
+                  "which hands over to `brokenwheels://strava-callback` with `code`, `scope` and `state` (or `error`); " \
+                  "post them to /api/v1/strava/callback within 10 minutes."
+      consumes "application/json"
       produces "application/json"
+      parameter name: :body, in: :body, required: false, schema: {
+        type: :object,
+        properties: {
+          redirect_uri: { type: :string, example: "brokenwheels://strava-callback",
+                          description: "Ignored: Strava always hands back to `brokenwheels://strava-callback`" }
+        }
+      }
+
+      let(:body) { { redirect_uri: "brokenwheels://strava-callback" } }
 
       response "200", "where to send the player" do
         schema type: :object, required: [ "data" ], properties: {
@@ -45,7 +56,7 @@ RSpec.describe "API v1 Strava", type: :request do
           expect("#{url.scheme}://#{url.host}#{url.path}").to eq("https://www.strava.com/oauth/mobile/authorize")
           expect(query).to include("client_id" => ENV.fetch("STRAVA_CLIENT_ID"), "response_type" => "code",
                                    "approval_prompt" => "auto", "scope" => "read,activity:read_all",
-                                   "redirect_uri" => "http://www.example.com/auth/strava/callback",
+                                   "redirect_uri" => "http://www.example.com/auth/strava_mobile_callback",
                                    "state" => json_data["state"])
           expect(Strava::Connection.valid_state?(user, json_data["state"])).to be(true)
         end
@@ -67,13 +78,24 @@ RSpec.describe "API v1 Strava", type: :request do
     end
   end
 
-  it "redirects to the app's universal link when one is configured" do
+  def authorize_redirect_uri
+    Rack::Utils.parse_query(URI.parse(json_data["authorize_url"]).query)["redirect_uri"]
+  end
+
+  it "sends Strava to the mobile callback on the configured web host" do
     allow(ENV).to receive(:[]).and_call_original
-    allow(ENV).to receive(:[]).with("STRAVA_MOBILE_REDIRECT_URI").and_return("https://app.example.com/strava")
+    allow(ENV).to receive(:[]).with("APP_HOST").and_return("broken-wheels.com")
 
     post "/api/v1/strava/authorize", headers: api_headers(user)
 
-    expect(Rack::Utils.parse_query(URI.parse(json_data["authorize_url"]).query)["redirect_uri"]).to eq("https://app.example.com/strava")
+    expect(authorize_redirect_uri).to eq("https://broken-wheels.com/auth/strava_mobile_callback")
+  end
+
+  it "never sends Strava a redirect_uri the client posted" do
+    post "/api/v1/strava/authorize", headers: api_headers(user), as: :json,
+                                     params: { redirect_uri: "https://evil.example/steal" }
+
+    expect(authorize_redirect_uri).to eq("http://www.example.com/auth/strava_mobile_callback")
   end
 
   it "expires the state after 10 minutes and binds it to the player" do

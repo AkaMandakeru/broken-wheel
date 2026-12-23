@@ -28,6 +28,15 @@ RSpec.describe "Strava OAuth", type: :request do
       expect(response.location).to include("client_id=")
       expect(response.location).to include("scope=read%2Cactivity%3Aread_all")
     end
+
+    it "sends Strava back to the web callback, not the mobile one" do
+      sign_in user
+      post auth_strava_path
+
+      query = Rack::Utils.parse_query(URI.parse(response.location).query)
+      expect(query["redirect_uri"]).to eq(auth_strava_callback_url)
+      expect(query["redirect_uri"]).to end_with("/auth/strava/callback")
+    end
   end
 
   describe "GET /auth/strava/callback" do

@@ -228,7 +228,8 @@ HTTP API, which handles APNs and FCM credentials. Simpler than running FCM for i
 
 **Strava.** "Connect Strava" → `POST /api/v1/strava/authorize` → `openAuthSessionAsync` with
 Strava's **mobile authorize URL** (it hands off to the Strava app when installed) →
-redirect to the app's universal link → `POST /api/v1/strava/callback {code, state}`. The
+Strava redirects to `/auth/strava_mobile_callback` on the site, which hands over to
+`brokenwheels://strava-callback?code=…&state=…` → `POST /api/v1/strava/callback {code, state}`. The
 client secret never leaves the server.
 
 **Image uploads.** Pick → resize/compress → `POST /api/v1/uploads` (direct-upload slot + `signed_id`) → `PUT` to

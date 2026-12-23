@@ -3,8 +3,9 @@
 module Api
   module V1
     # Strava on mobile. The app opens `authorize_url` in an auth session, Strava
-    # redirects to the app's universal link, and the app posts the code here:
-    # the code is exchanged on the server, so the client secret never ships.
+    # redirects to /auth/strava_mobile_callback, which hands over to
+    # brokenwheels://strava-callback, and the app posts the code here: the code
+    # is exchanged on the server, so the client secret never ships.
     class StravaController < BaseController
       requires_feature :integrations
       idempotent only: :import
@@ -83,10 +84,13 @@ module Api
         render_error :unprocessable_content, "strava_not_connected" unless current_user.connected_to_strava?
       end
 
-      # Strava sends the player back to the app's universal link. Without one
-      # configured (development), the web callback still completes the flow.
+      # Strava only redirects to its app's callback domain (this site), so it
+      # sends the player to a page here that hands the code over to the app
+      # (StravaMobileCallbacksController). The `redirect_uri` the app posts is
+      # ignored: nothing a client sends ends up in the Strava request.
       def redirect_uri
-        ENV["STRAVA_MOBILE_REDIRECT_URI"].presence || auth_strava_callback_url
+        host = ENV["APP_HOST"].presence
+        host ? auth_strava_mobile_callback_url(host: host, protocol: "https") : auth_strava_mobile_callback_url
       end
     end
   end

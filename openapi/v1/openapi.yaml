@@ -7129,8 +7129,10 @@ paths:
       tags:
       - Strava
       description: Open `authorize_url` with an auth session. Strava redirects to
-        the app with `code`, `scope` and `state`; post them to /api/v1/strava/callback
+        /auth/strava_mobile_callback, which hands over to `brokenwheels://strava-callback`
+        with `code`, `scope` and `state` (or `error`); post them to /api/v1/strava/callback
         within 10 minutes.
+      parameters: []
       responses:
         '200':
           description: where to send the player
@@ -7163,6 +7165,16 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/error"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                redirect_uri:
+                  type: string
+                  example: brokenwheels://strava-callback
+                  description: 'Ignored: Strava always hands back to `brokenwheels://strava-callback`'
   "/api/v1/strava/callback":
     post:
       summary: Finish linking Strava
