@@ -371,4 +371,3 @@ daily_templates:
   - { key: no_stopping,    metric: uninterrupted_activity, target: 1,   weight: 1, xp_reward: 70, coin_reward: 35 }
   - { key: new_route,      metric: new_route,              target: 1,   weight: 1, xp_reward: 80, coin_reward: 40 }
   - { key: climb_100m,     metric: elevation_gain_m,       target: 100, weight: 1, xp_reward: 60, coin_reward: 30 }
-  - { key: share_workout,  metric: timeline_posts,         target: 1,   weight: 1, xp_reward: 50, coin_reward: 25 }

@@ -29,9 +29,6 @@
         <% if @event.location.present? %>
           <p><i class="fa-solid fa-location-dot mr-1"></i> <%= @event.location %></p>
         <% end %>
-        <% if @event.sport.present? %>
-          <p><i class="fa-solid fa-person-running mr-1"></i> <%= t("enums.sports.#{@event.sport}", default: @event.sport.capitalize) %></p>
-        <% end %>
         <% if event_distances_label(@event) %>
           <p><i class="fa-solid fa-ruler-horizontal mr-1"></i> <%= event_distances_label(@event) %></p>
         <% end %>
@@ -155,48 +152,6 @@
       <p class="text-gray-600 mb-3"><%= t("events.show.sign_in_prompt") %></p>
       <%= link_to t("events.show.sign_in"), new_user_session_path, class: "bg-[#FC4C02] text-white px-6 py-2.5 rounded-lg hover:bg-[#e04402] transition font-medium" %>
     </div>
-  <% end %>
-
-  <%# Results %>
-  <h2 class="text-lg font-semibold text-gray-900 mb-3">
-    <%= t("events.show.results", count: @participations.size) %>
-  </h2>
-  <% if @participations.any? %>
-    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-      <table class="min-w-full divide-y divide-gray-200">
-        <thead class="bg-gray-50">
-          <tr>
-            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"><%= t("events.show.athlete") %></th>
-            <% if @event.distances.present? %>
-              <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"><%= t("events.show.category") %></th>
-            <% end %>
-            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"><%= t("events.show.distance") %></th>
-            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"><%= t("events.show.time") %></th>
-            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"><%= t("events.show.pace") %></th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-gray-100">
-          <% @participations.each do |p| %>
-            <tr>
-              <td class="px-4 py-3 text-sm font-medium text-gray-900">
-                <%= p.user.first_name %> <%= p.user.last_name %>
-                <% if p.going? %>
-                  <span class="ml-1 text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 align-middle"><%= t("events.show.going_badge") %></span>
-                <% end %>
-              </td>
-              <% if @event.distances.present? %>
-                <td class="px-4 py-3 text-sm text-gray-600"><%= p.selected_distance_km ? "#{format_km(p.selected_distance_km)} km" : "—" %></td>
-              <% end %>
-              <td class="px-4 py-3 text-sm text-gray-600"><%= p.distance_km ? "#{p.distance_km} km" : "—" %></td>
-              <td class="px-4 py-3 text-sm text-gray-600"><%= format_duration_minutes(p.duration_minutes) %></td>
-              <td class="px-4 py-3 text-sm text-gray-600"><%= format_pace(p.pace_per_km) %></td>
-            </tr>
-          <% end %>
-        </tbody>
-      </table>
-    </div>
-  <% else %>
-    <p class="text-gray-500 py-6"><%= t("events.show.no_results") %></p>
   <% end %>
 
   <div class="mt-8">

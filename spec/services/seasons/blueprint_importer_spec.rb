@@ -52,7 +52,7 @@ RSpec.describe Seasons::BlueprintImporter do
     expect(season.season_challenges.special.count).to eq(6)
     expect(season.season_objectives.legacy.count).to eq(5)
     expect(season.season_community_goals.count).to eq(1)
-    expect(DailyChallengeTemplate.where(season: season).count).to eq(12)
+    expect(DailyChallengeTemplate.where(season: season).count).to eq(11)
   end
 
   it "builds compound weekly requirements" do

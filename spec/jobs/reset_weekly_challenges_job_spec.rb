@@ -29,10 +29,10 @@ RSpec.describe ResetWeeklyChallengesJob, type: :job do
 
   let!(:monthly_challenge) do
     Challenge.create!(
-      title: "Monthly Bike 200km",
-      description: "Bike 200km this month",
+      title: "Monthly Run 200km",
+      description: "Run 200km this month",
       challenge_type: "monthly",
-      sport: "bike",
+      sport: "run",
       target_value: 200,
       target_unit: "km",
       starts_at: 1.month.ago,

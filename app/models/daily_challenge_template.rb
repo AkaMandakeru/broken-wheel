@@ -12,7 +12,7 @@ class DailyChallengeTemplate < ApplicationRecord
   validates :weight, numericality: { greater_than: 0 }
   validates :xp_reward, :coin_reward, numericality: { greater_than_or_equal_to: 0 }
 
-  scope :active, -> { where(active: true) }
+  scope :active, -> { where(active: true).where.not(metric: ChallengeMetrics::RETIRED) }
   scope :for_season, ->(season) { where(season_id: [ season.id, nil ]) }
   scope :timeless, -> { where(requires_start_time: false) }
 

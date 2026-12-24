@@ -19,7 +19,6 @@ module Features
   # `controllers` are the controller paths guarded when the feature is off, so
   # switching something off closes the URL as well as hiding the link.
   CATALOGUE = [
-    Feature.new(key: "challenges",   icon: "fa-solid fa-trophy",          controllers: %w[challenges timeline_posts timeline_post_comments]),
     Feature.new(key: "events",       icon: "fa-solid fa-flag-checkered",  controllers: %w[events event_participations]),
     Feature.new(key: "seasons",      icon: "fa-solid fa-ranking-star",    controllers: %w[seasons]),
     Feature.new(key: "workouts",     icon: "fa-solid fa-dumbbell",        controllers: %w[workouts]),

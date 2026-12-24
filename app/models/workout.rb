@@ -23,6 +23,10 @@ class Workout < ApplicationRecord
     validates :start_time_input, format: { with: START_TIME_FORMAT }, allow_blank: true
   end
 
+  # What players see in their history. Rides and matches from before the app
+  # was running-only stay in the table, along with the XP they earned.
+  scope :tracked, -> { where(sport: SPORTS) }
+
   scope :in_window, ->(window) { window ? where(workout_date: window_dates(window)) : none }
 
   # Only workouts whose clock time is trustworthy can satisfy hour-based

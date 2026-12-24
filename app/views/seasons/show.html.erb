@@ -183,29 +183,9 @@
     </div>
   </div>
 
-  <div class="grid lg:grid-cols-2 gap-6 mt-6">
-    <%# Leaderboards %>
+  <%# Leaderboards %>
+  <div class="mt-6">
     <%= render "seasons/leaderboard", season: @season, leaderboard: @leaderboard,
                rows: @leaderboard_rows, board: @board, participation: @participation, my_position: @my_position %>
-
-    <%# Recent activity %>
-    <div>
-      <h2 class="text-lg font-semibold text-gray-900 mb-3"><%= t("seasons.show.recent_activity") %></h2>
-      <div class="space-y-2">
-        <% @activities.each do |activity| %>
-          <div class="bg-white rounded-lg border border-gray-200 p-3 text-sm text-gray-700">
-            <% if activity.community? %>
-              <span class="font-medium text-gray-900"><i class="fa-solid fa-earth-americas mr-1"></i><%= t("seasons.show.community") %></span>
-            <% else %>
-              <span class="font-medium text-gray-900"><%= activity.user.first_name %></span>
-            <% end %>
-            <%= season_activity_text(activity) %>
-          </div>
-        <% end %>
-        <% if @activities.empty? %>
-          <p class="text-gray-500 text-sm"><%= t("seasons.show.no_activity") %></p>
-        <% end %>
-      </div>
-    </div>
   </div>
 </div>

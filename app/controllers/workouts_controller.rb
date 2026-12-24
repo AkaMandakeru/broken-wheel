@@ -18,24 +18,15 @@ class WorkoutsController < ApplicationController
   end
 
   def index
-    # A challenge can be live in more than one season, so a user may hold
-    # several participations for it. The picker shows each challenge once.
-    @participations = current_user.challenge_participations
-                                  .joins(:challenge)
-                                  .where(challenges: { status: "active" })
-                                  .includes(:challenge)
-                                  .order(Arel.sql("season_id IS NULL"))
-                                  .to_a
-                                  .uniq(&:challenge_id)
-    @workouts = current_user.workouts.order(workout_date: :desc).limit(20)
-    @workout_count = current_user.workouts.count
-    @unique_days = current_user.workouts.distinct.count(:workout_date)
+    @workouts = current_user.workouts.tracked.order(workout_date: :desc).limit(20)
+    @workout_count = current_user.workouts.tracked.count
+    @unique_days = current_user.workouts.tracked.distinct.count(:workout_date)
     @strava_connected = current_user.connected_to_strava?
   end
 
   def strava_activities
     service = StravaService.new(current_user)
-    @activities = service.activities(page_size: 50)
+    @activities = service.activities(page_size: 50).select { |activity| Strava::ActivityImporter::SPORT_MAP.key?(activity.sport_type) }
     @imported_ids = current_user.workouts
                                 .where(provider: "strava")
                                 .pluck(:external_id)
@@ -75,6 +66,7 @@ class WorkoutsController < ApplicationController
   end
 
   def workout_params
-    params.require(:workout).permit(:sport, :distance_km_input, :distance_m_input, :duration_hours_input, :duration_minutes_input, :duration_seconds_input, :workout_date, :challenge_participation_id)
+    params.require(:workout).permit(:distance_km_input, :distance_m_input, :duration_hours_input, :duration_minutes_input, :duration_seconds_input, :workout_date)
+          .merge(sport: "run")
   end
 end

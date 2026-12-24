@@ -32,7 +32,7 @@ RSpec.describe "Universal links / app links", type: :request do
       app_ids = %w[ABCDE12345.com.example.app ABCDE12345.com.example.app.beta]
       details = body.dig("applinks", "details").sole
       expect(details["appIDs"]).to eq(app_ids)
-      expect(details["components"]).to include({ "/" => "/seasons/*" }, { "/" => "/challenges/*" },
+      expect(details["components"]).to include({ "/" => "/seasons/*" },
                                                { "/" => "/events/*" }, { "/" => "/clubs/*" },
                                                { "/" => "/strava/mobile/callback*" })
       expect(body.dig("webcredentials", "apps")).to eq(app_ids)

@@ -194,19 +194,6 @@ module SeasonsSchemas
     }
   }.freeze
 
-  ACTIVITY = {
-    type: :object,
-    required: %w[id kind text community created_at user],
-    properties: {
-      id: { type: :integer },
-      kind: { type: :string, enum: SeasonActivity::KINDS },
-      text: { type: :string, description: "Localised line, shown after the player's name" },
-      community: { type: :boolean },
-      created_at: { type: :string, format: "date-time" },
-      user: { allOf: [ { "$ref" => "#/components/schemas/user_summary" } ], nullable: true }
-    }
-  }.freeze
-
   COMMUNITY_GOAL = {
     type: :object, nullable: true,
     required: %w[id key title unit tier tiers_cleared progress target percent_complete next_tier_target milestones],

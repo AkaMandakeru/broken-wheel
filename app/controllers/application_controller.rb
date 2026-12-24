@@ -77,7 +77,7 @@ class ApplicationController < ActionController::Base
       return active_season ? season_path(active_season) : seasons_path
     end
 
-    return challenges_path if Features.enabled?(:challenges)
+    return events_path if Features.enabled?(:events)
 
     root_path
   end

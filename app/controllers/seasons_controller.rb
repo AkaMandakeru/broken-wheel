@@ -23,7 +23,6 @@ class SeasonsController < ApplicationController
     assign_leaderboard(dashboard)
 
     @community_goal = dashboard.community_goal
-    @activities = dashboard.recent_activities
 
     track_announcement_click
   end

@@ -29,10 +29,10 @@ RSpec.describe RecomputeChallengeProgress do
 
   let(:hours_challenge) do
     Challenge.create!(
-      title: "Bike 5 hours",
-      description: "Bike 5 hours",
+      title: "Run 5 hours",
+      description: "Run 5 hours",
       challenge_type: "weekly",
-      sport: "bike",
+      sport: "run",
       target_value: 5,
       target_unit: "hours",
       starts_at: Date.current.beginning_of_week(:monday),

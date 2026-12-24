@@ -45,9 +45,8 @@ module EventsHelper
   def workout_options_for(workouts)
     workouts.map do |w|
       date = w.workout_date&.strftime("%Y-%m-%d")
-      sport = t("enums.sports.#{w.sport}", default: w.sport.to_s.capitalize)
       distance = w.distance_km ? "#{w.distance_km} km" : nil
-      label = [ date, sport, distance ].compact.join(" · ")
+      label = [ date, distance ].compact.join(" · ")
       [ label, w.id ]
     end
   end

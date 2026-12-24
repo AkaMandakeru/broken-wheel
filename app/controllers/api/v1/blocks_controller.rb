@@ -2,7 +2,8 @@
 
 module Api
   module V1
-    # Blocking hides a player's timeline posts and comments from the blocker.
+    # The players someone has blocked. Blocking hid their timeline posts and
+    # comments; with the timeline gone it is only recorded.
     # Both writes are idempotent: blocking twice or unblocking someone who
     # isn't blocked just answers with the current state.
     class BlocksController < BaseController

@@ -16,7 +16,7 @@ RSpec.describe "Season announcements", type: :request do
     it "shows on any page to a signed-in user" do
       sign_in user
 
-      get challenges_path
+      get events_path
 
       expect(response.body).to include(ERB::Util.html_escape(I18n.t("seasons.announcement.eyebrow")))
       expect(response.body).to include("Opening Season")
@@ -31,7 +31,7 @@ RSpec.describe "Season announcements", type: :request do
     it "links through to the season" do
       sign_in user
 
-      get challenges_path
+      get events_path
 
       expect(response.body).to include(season_path(season))
     end
@@ -42,7 +42,7 @@ RSpec.describe "Season announcements", type: :request do
     it "tags the CTA with where the click came from" do
       sign_in user
 
-      get challenges_path
+      get events_path
 
       expect(response.body).to include(season_path(season, from: "announcement"))
     end
@@ -78,7 +78,7 @@ RSpec.describe "Season announcements", type: :request do
     it "stops showing it to that user" do
       post season_dismiss_announcement_path(season)
 
-      get challenges_path
+      get events_path
       expect(response.body).not_to include(ERB::Util.html_escape(I18n.t("seasons.announcement.eyebrow")))
     end
 
@@ -89,9 +89,9 @@ RSpec.describe "Season announcements", type: :request do
     end
 
     it "redirects back for a plain form post" do
-      post season_dismiss_announcement_path(season), headers: { "HTTP_REFERER" => challenges_url }
+      post season_dismiss_announcement_path(season), headers: { "HTTP_REFERER" => events_url }
 
-      expect(response).to redirect_to(challenges_url)
+      expect(response).to redirect_to(events_url)
     end
 
     it "leaves other users' banners alone" do
@@ -99,7 +99,7 @@ RSpec.describe "Season announcements", type: :request do
 
       sign_out user
       sign_in build_user
-      get challenges_path
+      get events_path
 
       expect(response.body).to include(ERB::Util.html_escape(I18n.t("seasons.announcement.eyebrow")))
     end

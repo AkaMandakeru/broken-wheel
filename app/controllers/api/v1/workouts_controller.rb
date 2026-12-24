@@ -13,7 +13,7 @@ module Api
       API_FIELDS = { duration_minutes: :duration_seconds, start_time_input: :start_time }.freeze
 
       def index
-        workouts, meta = paginate(current_user.workouts.order(workout_date: :desc, id: :desc))
+        workouts, meta = paginate(current_user.workouts.tracked.order(workout_date: :desc, id: :desc))
         meta = meta.merge(totals) if params[:cursor].blank?
         render_collection WorkoutResource, workouts, meta: meta
       end
@@ -30,8 +30,8 @@ module Api
       private
 
       def totals
-        { workout_count: current_user.workouts.count,
-          unique_days: current_user.workouts.distinct.count(:workout_date) }
+        { workout_count: current_user.workouts.tracked.count,
+          unique_days: current_user.workouts.tracked.distinct.count(:workout_date) }
       end
 
       # Maps the API's units onto the inputs the web form uses, so Workout's

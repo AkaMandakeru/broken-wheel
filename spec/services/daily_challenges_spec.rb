@@ -50,6 +50,14 @@ RSpec.describe DailyChallenges::Assigner do
     expect(DailyChallengeAssignment.where(user: user, challenge_date: date).count).to eq(3)
   end
 
+  # The timeline is gone, so a daily that asks for a post can't be completed.
+  it "never draws a daily whose metric was retired" do
+    DailyChallengeTemplate.where(season: season).destroy_all
+    DailyChallengeTemplate.create!(season: season, key: "share_workout", metric: "timeline_posts", target: 1, xp_reward: 50, coin_reward: 25)
+
+    expect(described_class.call(user, season, date: date)).to be_empty
+  end
+
   it "assigns nothing outside the season window" do
     expect(described_class.call(user, season, date: Date.new(2026, 9, 15))).to be_empty
   end

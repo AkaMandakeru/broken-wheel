@@ -7,13 +7,13 @@ class Event < ApplicationRecord
   has_many :event_participations, dependent: :destroy
   has_many :participants, through: :event_participations, source: :user
 
-  SPORTS = %w[run bike soccer].freeze
+  SPORTS = Challenge::SPORTS
   STATUSES = %w[upcoming completed].freeze
   # Common race distances offered as quick-pick checkboxes in the admin form.
   STANDARD_DISTANCES = [ 5, 10, 21, 42 ].freeze
 
   validates :title, presence: true
-  validates :sport, inclusion: { in: SPORTS }, allow_blank: true
+  validates :sport, inclusion: { in: SPORTS }, allow_blank: true, if: :sport_changed?
   validates :status, inclusion: { in: STATUSES }, allow_blank: true
   validates :distance_km, numericality: { greater_than: 0 }, allow_nil: true
 

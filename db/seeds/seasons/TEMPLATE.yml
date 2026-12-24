@@ -96,7 +96,6 @@ cosmetics:
 #   completed_weeklies        weekly challenges finished this season
 #   daily_challenges_done     daily challenges completed this season
 #   perfect_daily_days        days where every assigned daily was completed
-#   timeline_posts            workouts shared to a challenge timeline
 #
 # NOTE: hour-based metrics only count activities with a real recorded start
 # time, so manually-logged workouts never satisfy them.
@@ -107,7 +106,7 @@ challenges:
     week_index: 1
     starts_at: 2026-09-01       # narrower window inside the season
     ends_at: 2026-09-07
-    sport: run                  # run | bike | soccer — omit to accept any
+    sport: run                  # run — omit to accept any
     xp_reward: 1000
     coin_reward: 200
     fragment_reward: 10         # medal fragments toward bronze/silver/gold/diamond

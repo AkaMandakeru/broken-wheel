@@ -20,7 +20,7 @@ class MeResource < ApplicationResource
     user.available_titles.map { |key| { key: key.to_s, label: Titles.label(key) } }
   end
 
-  attribute(:sports) { |user| Array(user.sports) }
+  attribute(:sports) { |user| Array(user.sports) & User::SPORTS }
   attribute(:locale) { |user| user.email_locale.to_s }
   attribute(:email_reminders, &:email_reminders?)
   attribute(:avatar) { |user| ImageUrls.urls(user.avatar, :thumb, :medium) }

@@ -37,6 +37,10 @@ module ChallengeMetrics
     "timeline_posts"          => Metrics::TimelinePosts
   }.freeze
 
+  # Still computed for old season content, but nothing new may use them: players
+  # have no way to make progress. The timeline is gone.
+  RETIRED = %w[timeline_posts].freeze
+
   module_function
 
   def fetch(key)
@@ -49,6 +53,11 @@ module ChallengeMetrics
 
   def keys
     REGISTRY.keys
+  end
+
+  # The metrics new season content may be written with.
+  def available_keys
+    keys - RETIRED
   end
 
   # `context` is a ChallengeMetrics::Context. Returns a Numeric.
