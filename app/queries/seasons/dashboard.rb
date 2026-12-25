@@ -11,7 +11,6 @@ module Seasons
   #   dashboard.weekly_challenges
   class Dashboard
     LEADERBOARD_SIZE = 10
-    ACTIVITY_LIMIT = 15
 
     # Admins keep the whole history, so the admin panel's "view public" link
     # still resolves for a season players can no longer open.
@@ -189,21 +188,12 @@ module Seasons
       @my_position = leaderboard.position_for(participation)
     end
 
-    # --- Community and feed ---------------------------------------------------
+    # --- Community -------------------------------------------------------------
 
     def community_goal
       return @community_goal if defined?(@community_goal)
 
       @community_goal = season.season_community_goals.includes(season_community_milestones: :season_reward).first
-    end
-
-    # Newest first, ending on id so a cursor over it stays stable.
-    def activities_scope
-      season.season_activities.includes(:user).order(created_at: :desc, id: :desc)
-    end
-
-    def recent_activities
-      @recent_activities ||= activities_scope.limit(ACTIVITY_LIMIT).to_a
     end
   end
 end

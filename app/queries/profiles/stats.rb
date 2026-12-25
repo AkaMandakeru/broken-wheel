@@ -28,11 +28,11 @@ module Profiles
       @browsable_season_ids ||= Season.browsable.pluck(:id).to_set
     end
 
-    def distance_km = user.workouts.sum(:distance_km).to_f.round(1)
+    def distance_km = user.workouts.tracked.sum(:distance_km).to_f.round(1)
 
     def week_streak = WorkoutStreak.weeks_for(user)
 
-    def workouts = user.workouts.count
+    def workouts = user.workouts.tracked.count
 
     def to_h
       @to_h ||= {

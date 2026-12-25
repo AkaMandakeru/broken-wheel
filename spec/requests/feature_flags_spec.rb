@@ -84,9 +84,9 @@ RSpec.describe "Feature flags", type: :request do
       expect(response).to have_http_status(:ok)
     end
 
-    it "falls back to the root when seasons and challenges are both off" do
+    it "falls back to the root when seasons and events are both off" do
       disable(:seasons)
-      disable(:challenges)
+      disable(:events)
 
       get seasons_path
       follow_redirect!
@@ -111,13 +111,13 @@ RSpec.describe "Feature flags", type: :request do
     # used to render as an empty box on hover, under a chevron promising a menu.
     it "drops the profile dropdown once nothing is left in it" do
       get profile_path
-      expect(response.body.scan("group-hover:block").size).to eq(2)
+      expect(response.body.scan("group-hover:block").size).to eq(1)
 
       disable(:achievements)
       disable(:clubs)
       get profile_path
 
-      expect(response.body.scan("group-hover:block").size).to eq(1)
+      expect(response.body.scan("group-hover:block").size).to eq(0)
       expect(response.body).to include(profile_path)
     end
 
@@ -126,7 +126,7 @@ RSpec.describe "Feature flags", type: :request do
 
       get profile_path
 
-      expect(response.body.scan("group-hover:block").size).to eq(2)
+      expect(response.body.scan("group-hover:block").size).to eq(1)
       expect(response.body).to include(achievements_path)
     end
 

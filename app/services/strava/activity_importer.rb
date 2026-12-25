@@ -4,15 +4,11 @@ module Strava
   class ActivityImporter
     PROVIDER = "strava"
 
+    # Anything else on Strava is skipped.
     SPORT_MAP = {
-      "Run"              => "run",
-      "TrailRun"         => "run",
-      "VirtualRun"       => "run",
-      "Ride"             => "bike",
-      "VirtualRide"      => "bike",
-      "EBikeRide"        => "bike",
-      "MountainBikeRide" => "bike",
-      "Soccer"           => "soccer"
+      "Run"        => "run",
+      "TrailRun"   => "run",
+      "VirtualRun" => "run"
     }.freeze
 
     # Strava's maximum, to spend as few of the rate-limited requests as possible.

@@ -60,7 +60,7 @@ RSpec.describe "API v1 config", type: :request do
         run_test! do
           expect(json_data["features"].pluck("key")).to eq(Features.keys - [ "clubs" ])
           expect(json_data["unavailable_features"]).to eq([ { "key" => "clubs", "name" => Features.find("clubs").name } ])
-          expect(json_data["features"].first["icon"]).to eq("set" => "FontAwesome6", "style" => "solid", "name" => "trophy")
+          expect(json_data["features"].first["icon"]).to eq("set" => "FontAwesome6", "style" => "solid", "name" => "flag-checkered")
           expect(response.headers["X-Features-Version"]).to eq(json_data["features_version"])
           expect(json_data["locales"]).to eq(%w[en pt])
         end

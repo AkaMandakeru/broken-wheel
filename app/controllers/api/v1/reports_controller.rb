@@ -2,7 +2,7 @@
 
 module Api
   module V1
-    # Reporting a post, comment, club or player (App Store guideline 1.2).
+    # Reporting a club or player (App Store guideline 1.2).
     # Reporting the same thing twice is not an error: the first report comes
     # back with 200, so a retry or a second tap needs no special handling.
     class ReportsController < BaseController

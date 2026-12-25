@@ -7,7 +7,7 @@
 #   UploadedImage.prepare!(user:, purpose: "avatar", filename:, content_type:, byte_size:, checksum:)
 #   user.avatar.attach(UploadedImage.find!(signed_id, user: user, purpose: "avatar"))
 module UploadedImage
-  PURPOSES = %w[avatar timeline_post].freeze
+  PURPOSES = %w[avatar].freeze
   CONTENT_TYPES = %w[image/png image/jpeg image/webp image/gif].freeze
   MAX_BYTES = 5.megabytes
 

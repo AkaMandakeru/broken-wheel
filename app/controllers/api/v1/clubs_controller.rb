@@ -12,7 +12,7 @@ module Api
       before_action :set_club, only: [ :show, :join, :leave ]
 
       def index
-        clubs, meta = paginate(Club.for_sports(current_user.sports).reorder(member_count: :desc, id: :desc)
+        clubs, meta = paginate(Club.order(member_count: :desc, id: :desc)
                                    .includes(created_by: { avatar_attachment: :blob }))
         membership_ids = current_user.club_memberships.where(club_id: clubs.map(&:id)).pluck(:club_id).to_set
 

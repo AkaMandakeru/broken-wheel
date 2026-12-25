@@ -54,10 +54,10 @@ RSpec.describe "API v1 me", type: :request do
       response "200", "updated" do
         schema type: :object, required: [ "data" ], properties: { data: ProfileSchemas::ME }
         let(:Authorization) { "Bearer #{api_sign_in(user).access_token}" }
-        let(:body) { { user: { nickname: "ana.run", sports: %w[run bike], title: "daily_runner", email_reminders: false, locale: "pt" } } }
+        let(:body) { { user: { nickname: "ana.run", sports: %w[run], title: "daily_runner", email_reminders: false, locale: "pt" } } }
 
         run_test! do
-          expect(json_data).to include("nickname" => "ana.run", "sports" => %w[run bike], "email_reminders" => false, "locale" => "pt")
+          expect(json_data).to include("nickname" => "ana.run", "sports" => %w[run], "email_reminders" => false, "locale" => "pt")
           expect(json_data["title"]).to eq("key" => "daily_runner", "label" => "Daily Runner")
           expect(user.reload).to have_attributes(nickname: "ana.run", title: "daily_runner", email_reminders?: false, email_locale: :pt)
         end

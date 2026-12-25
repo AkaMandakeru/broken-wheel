@@ -6,13 +6,17 @@ class ContentReport < ApplicationRecord
   REASONS = %w[spam harassment hate sexual violence other].freeze
   STATUSES = %w[open dismissed actioned].freeze
 
-  # The names the app sends, and the models they stand for.
+  # The API's names, and the models they stand for. Posts and comments can no
+  # longer be reported, but reports about them are still in the queue.
   REPORTABLE_TYPES = {
     "timeline_post" => "TimelinePost",
     "timeline_post_comment" => "TimelinePostComment",
     "club" => "Club",
     "user" => "User"
   }.freeze
+
+  # What the app may report.
+  ACCEPTED_TYPES = %w[club user].freeze
 
   # Content the team can take down from the review screen.
   REMOVABLE_TYPES = %w[TimelinePost TimelinePostComment].freeze
@@ -37,9 +41,9 @@ class ContentReport < ApplicationRecord
   scope :with_status, ->(status) { status.present? ? where(status: status) : all }
   scope :recent_first, -> { order(created_at: :desc, id: :desc) }
 
-  # The model behind an API name ("timeline_post"), or nil for anything else.
+  # The model behind a name the app may report ("club"), or nil for anything else.
   def self.reportable_class(name)
-    REPORTABLE_TYPES[name.to_s]&.constantize
+    REPORTABLE_TYPES[name.to_s].constantize if ACCEPTED_TYPES.include?(name.to_s)
   end
 
   # One report per player per item: reporting again hands back the first one.

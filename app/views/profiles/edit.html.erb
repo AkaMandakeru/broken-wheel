@@ -68,18 +68,6 @@
       </div>
 
       <div>
-        <p class="form-label"><%= t('profiles.show.sports') %></p>
-        <div class="flex gap-4">
-          <% %w[run bike soccer].each do |sport| %>
-            <label class="flex items-center gap-2 text-sm text-neutral-700 dark:text-neutral-300">
-              <%= check_box_tag "user[sports][]", sport, Array(@user.sports).include?(sport), class: "rounded border-neutral-300 text-neutral-800 focus:ring-neutral-600" %>
-              <span><%= t("enums.sports.#{sport}", default: sport.capitalize) %></span>
-            </label>
-          <% end %>
-        </div>
-      </div>
-
-      <div>
         <p class="form-label"><%= t('profiles.email_reminders.title') %></p>
         <label class="flex items-start gap-2 text-sm text-neutral-700 dark:text-neutral-300">
           <%= f.check_box :email_reminders, class: "mt-0.5 rounded border-neutral-300 text-neutral-800 focus:ring-neutral-600" %>

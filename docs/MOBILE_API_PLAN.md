@@ -462,6 +462,12 @@ Additions that the app plan asked for, now part of this plan:
   now need a sport and a duration; empty timeline posts and clubs without a name are
   refused; the timeline hides posts from blocked players; account deletion from the
   web profile works (it used to fail on foreign keys).
+- **Removed in December 2026** (the sections above still describe them): the
+  challenge endpoints (`/challenges…`, including timelines and comments) and
+  `GET /seasons/:id/activities`. Season challenges stay. The app is running-only:
+  `sport` only takes `run`, Strava imports skip everything else, and older rides
+  and matches stay in the database but out of the workout history. Reports accept
+  clubs and players, uploads accept avatars.
 - **Known gap:** Rails' built-in validation messages ("can't be blank") have no
   Portuguese translation in this app, on the web or the API.
 

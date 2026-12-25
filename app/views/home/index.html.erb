@@ -31,7 +31,7 @@
 
           <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
             <% if user_signed_in? %>
-              <%= link_to t("home.hero.cta_authenticated"), challenges_path,
+              <%= link_to t("home.hero.cta_authenticated"), logged_in_home_path,
                     class: "inline-flex items-center justify-center bg-primary text-primary-foreground hover:bg-primary-hover transition px-8 py-4 rounded-xl font-bold text-lg shadow-lg shadow-primary/20" %>
             <% else %>
               <%= link_to t("home.hero.cta_primary"), new_user_registration_path,
@@ -323,7 +323,7 @@
 
       <div class="mt-8">
         <% if user_signed_in? %>
-          <%= link_to challenges_path, class: "inline-flex items-center justify-center bg-background text-primary hover:bg-background/90 transition px-10 py-4 rounded-xl font-bold text-lg shadow-xl" do %>
+          <%= link_to logged_in_home_path, class: "inline-flex items-center justify-center bg-background text-primary hover:bg-background/90 transition px-10 py-4 rounded-xl font-bold text-lg shadow-xl" do %>
             <%= t("home.hero.cta_authenticated") %><i class="fa-solid fa-arrow-right ml-2"></i>
           <% end %>
         <% else %>

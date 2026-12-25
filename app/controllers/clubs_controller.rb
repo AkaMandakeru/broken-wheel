@@ -5,7 +5,7 @@ class ClubsController < ApplicationController
   before_action :set_club, only: [ :show, :join, :leave ]
 
   def index
-    @clubs = Club.for_sports(current_user.sports)
+    @clubs = Club.biggest_first
   end
 
   def show
@@ -17,7 +17,7 @@ class ClubsController < ApplicationController
     if Clubs::Membership.create_with_founder(@club, current_user)
       redirect_to club_path(@club), notice: t("flashes.clubs.created")
     else
-      @clubs = Club.all
+      @clubs = Club.biggest_first
       render :index, status: :unprocessable_content
     end
   end
@@ -45,6 +45,6 @@ class ClubsController < ApplicationController
   end
 
   def club_params
-    params.require(:club).permit(:name, :description, :sport)
+    params.require(:club).permit(:name, :description).merge(sport: "run")
   end
 end

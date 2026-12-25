@@ -14,14 +14,15 @@ class Challenge < ApplicationRecord
 
   # Must stay in sync with Strava::ActivityImporter::SPORT_MAP — a sport the
   # importer can produce but a challenge can't reference is silently unmatchable.
-  SPORTS = %w[run bike soccer].freeze
+  SPORTS = %w[run].freeze
   CHALLENGE_TYPES = %w[weekly biweekly monthly annually custom specific_day].freeze
   TARGET_UNITS = %w[km hours times].freeze
   STATUSES = %w[active completed].freeze
 
   validates :title, presence: true
   validates :challenge_type, inclusion: { in: CHALLENGE_TYPES }, allow_blank: true
-  validates :sport, inclusion: { in: SPORTS }, allow_blank: true
+  # Only when it changes: rows from when other sports existed must still save.
+  validates :sport, inclusion: { in: SPORTS }, allow_blank: true, if: :sport_changed?
   validates :target_unit, inclusion: { in: TARGET_UNITS }, allow_blank: true
   validates :status, inclusion: { in: STATUSES }, allow_blank: true
   validates :target_value, numericality: { greater_than: 0 }, allow_nil: true

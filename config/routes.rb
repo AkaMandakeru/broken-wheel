@@ -36,15 +36,9 @@ Rails.application.routes.draw do
       post :import_strava
     end
   end
-  resources :challenges, only: [:index, :show] do
-    member do
-      post :join
-      get :invite
-    end
-    resources :timeline_posts, only: [:index, :create], path: "timeline" do
-      resources :comments, only: [:create], controller: "timeline_post_comments"
-    end
-  end
+  # The standalone challenge pages are gone; links people already shared land
+  # on the seasons.
+  get "challenges(/*path)", to: redirect("/seasons"), format: false
 
   resources :clubs, only: [:index, :show, :create] do
     member do
@@ -102,7 +96,6 @@ Rails.application.routes.draw do
           resources :dailies, only: :index
           resources :objectives, only: :index
           resources :rewards, only: :index
-          resources :activities, only: :index
           resource :community, only: :show, controller: "community"
           resource :leaderboard, only: :show
           # `id` optional: posting without one claims everything pending.
@@ -121,16 +114,7 @@ Rails.application.routes.draw do
       post   "strava/import",     to: "strava#import",     as: :strava_import
       delete "strava",            to: "strava#destroy",    as: :strava
 
-      # Challenges, clubs, events, support, moderation
-      resources :challenges, only: [ :index, :show ] do
-        member do
-          post :join
-          get :invite
-        end
-        resources :timeline_posts, only: [ :index, :create ], path: "timeline", module: :challenges do
-          resources :comments, only: :create
-        end
-      end
+      # Clubs, events, support, moderation
       resources :clubs, only: [ :index, :show, :create ] do
         member do
           post :join

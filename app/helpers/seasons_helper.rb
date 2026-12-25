@@ -68,10 +68,6 @@ module SeasonsHelper
     end
   end
 
-  def season_activity_text(activity)
-    activity.description
-  end
-
   def season_reward_label(reward)
     reward.label
   end

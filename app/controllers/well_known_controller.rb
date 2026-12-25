@@ -6,7 +6,7 @@
 class WellKnownController < ActionController::API
   # The web pages people share; the app has a screen for each. The Strava
   # redirect is added from STRAVA_MOBILE_REDIRECT_URI.
-  APP_PATHS = %w[/seasons/* /challenges/* /events/* /clubs/*].freeze
+  APP_PATHS = %w[/seasons/* /events/* /clubs/*].freeze
 
   before_action { expires_in 1.hour, public: true }
 

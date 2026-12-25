@@ -17,9 +17,6 @@
         <% if event.location.present? %>
           <p><i class="fa-solid fa-location-dot mr-1"></i> <%= event.location %></p>
         <% end %>
-        <% if event.sport.present? %>
-          <p><i class="fa-solid fa-person-running mr-1"></i> <%= t("enums.sports.#{event.sport}", default: event.sport.capitalize) %></p>
-        <% end %>
         <% if event_distances_label(event) %>
           <p><i class="fa-solid fa-ruler-horizontal mr-1"></i> <%= event_distances_label(event) %></p>
         <% end %>

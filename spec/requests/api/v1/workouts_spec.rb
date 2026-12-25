@@ -132,9 +132,24 @@ RSpec.describe "API v1 workouts", type: :request do
     expect(json_body["meta"]).to eq("next_cursor" => nil)
   end
 
+  it "leaves out rides from before the app was running-only, and refuses new ones" do
+    build_workout(user, date: Date.new(2026, 5, 1))
+    ride = build_workout(user, date: Date.new(2026, 5, 2), sport: "bike")
+
+    get "/api/v1/workouts", headers: api_headers(user)
+    expect(json_data.pluck("id")).not_to include(ride.id)
+    expect(json_body["meta"]).to include("workout_count" => 1, "unique_days" => 1)
+
+    expect {
+      post "/api/v1/workouts", headers: api_headers(user), as: :json,
+                               params: { workout: { sport: "bike", workout_date: "2026-05-10", duration_seconds: 600 } }
+    }.not_to change(Workout, :count)
+    expect(response).to have_http_status(:unprocessable_content)
+  end
+
   it "says XP is not pending when no season is running" do
     post "/api/v1/workouts", headers: api_headers(user), as: :json,
-                             params: { workout: { sport: "bike", workout_date: "2026-05-10", duration_seconds: 600 } }
+                             params: { workout: { sport: "run", workout_date: "2026-05-10", duration_seconds: 600 } }
 
     expect(response).to have_http_status(:created)
     expect(json_body["meta"]).to eq("xp_pending" => false)
@@ -157,7 +172,7 @@ RSpec.describe "API v1 workouts", type: :request do
     post "/api/v1/workouts", headers: api_headers(user, "Accept-Language" => "pt-BR"), as: :json,
                              params: { workout: { sport: "yoga", workout_date: "2026-05-10", duration_seconds: 60 } }
 
-    expect(json_body.dig("error", "fields", "sport")).to eq([ "Esporte deve ser um destes: run, bike, soccer" ])
+    expect(json_body.dig("error", "fields", "sport")).to eq([ "Esporte deve ser run" ])
   end
 
   describe "Idempotency-Key" do

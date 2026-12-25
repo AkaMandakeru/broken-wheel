@@ -39,4 +39,14 @@ RSpec.describe Challenge, type: :model do
       expect(window.end).to eq(saturday)
     end
   end
+
+  # The app is running-only; challenges from before that are still in the table,
+  # and the weekly reset has to be able to save them.
+  it "refuses a new ride but still saves an old one" do
+    expect(described_class.new(title: "Ride", sport: "bike")).not_to be_valid
+
+    old = described_class.create!(title: "Ride", sport: "run")
+    old.update_column(:sport, "bike")
+    expect(old.reload.update(title: "Old ride")).to be(true)
+  end
 end

@@ -155,54 +155,18 @@ en:
       daily_challenges_done: "Complete %{target} daily challenges"
       perfect_daily_days: "Complete every daily on %{target} days"
       timeline_posts: "Share %{target} workout(s) to the timeline"
-    index:
-      title: "Challenges"
-      browse_signed_in: "Browse and join challenges to compete with friends."
-      browse_guest: "Join challenges, track your workouts, and compete with friends. Sign up to get started."
-      sign_up: "Sign up"
-      log_in: "Log in"
-      view: "View"
-      join: "Join"
-      season_cta: "Complete challenges to earn season XP and rewards."
-      view_season: "View season"
-      filters:
-        all: "All"
-      none_for_filter: "No challenges of this type right now."
-      no_challenges: "No challenges yet. Run"
-      to_add_sample: "to add sample challenges."
-    show:
-      back_to_challenge: "← Back to challenge"
-      timeline: "Timeline"
-      share_workout: "Share your workout, thoughts..."
-      post: "Post"
-      ago: "ago"
-      target: "Target"
-      join_challenge: "Join challenge"
-      ranking: "Ranking"
-      rank: "#"
-      participant: "Participant"
-      progress: "Progress"
-    invite:
-      invite_friends: "Invite Friends"
-      share_challenge: "Share this challenge with friends"
-      share_via_social: "Share via email, WhatsApp, or Instagram."
-      copy_link: "Copy Link"
-      invite_sent: "Invite sent successfully!"
-      copied: "Link copied!"
 
   # Clubs
   clubs:
     index:
       title: "Communities & Clubs"
       create_club: "Create Club"
-      select_sport: "Select sport"
       members: "members"
       subtitle: "Join clubs and train with others"
       no_clubs: "No clubs yet. Create one!"
       join: "Join"
       view: "View"
       name: "Name"
-      sport: "Sport"
       description: "Description"
     show:
       members: "Members"
@@ -324,7 +288,6 @@ en:
       title: "Profile"
       profile_picture: "Profile picture"
       optional: "Optional"
-      sports: "Sports"
       update_profile: "Update profile"
       connected_apps: "Connected apps"
       connect_apps_description: "Connect Strava, Garmin and more. Coming soon."
@@ -420,7 +383,7 @@ en:
       subtitle: "Turn real runs into XP, achievements, seasons, rankings and challenges with friends."
       cta_primary: "Start Your Journey"
       cta_secondary: "See Demo"
-      cta_authenticated: "Go to challenges"
+      cta_authenticated: "Go to your season"
       note: "Connect your first run in less than 2 minutes."
       profile:
         alt: "Runner profile screen"
@@ -499,7 +462,6 @@ en:
   shared:
     nav:
       home: "Home"
-      challenges: "Challenges"
       workouts: "Workouts"
       achievements: "Achievements"
       clubs: "Clubs"
@@ -523,10 +485,6 @@ en:
       language: "Language"
       language_english: "English"
       language_portuguese: "Português"
-    progress_bar:
-      progress: "Progress"
-      completed: "Completed"
-      remaining: "Remaining"
     footer:
       about: "About"
       contact: "Contact"
@@ -538,29 +496,14 @@ en:
       links_title: "Links"
       rights_reserved: "All rights reserved."
 
-  # Timeline Posts
-  timeline_posts:
-    index:
-      share_workout: "Share your workout, thoughts..."
-      post: "Post"
-      ago: "ago"
-      add_comment: "Add a comment..."
-      comment: "Comment"
-
   # Workouts
   workouts:
     index:
       title: "Workouts"
       days_active: "Days active"
-      active_challenges: "Active challenges"
-      no_active_challenges: "No active challenges."
-      join_challenge: "Join a challenge"
       add_workout: "Add workout"
-      select_sport: "Select sport"
       distance: "Distance"
       duration: "Duration"
-      count_toward_challenge: "Count toward challenge"
-      none: "None"
       recent_workouts: "Recent workouts"
       date: "Date"
       workout_date: "Workout date"
@@ -583,7 +526,7 @@ en:
     index:
       title: "Connect Workout Apps"
       subtitle: "Import your workouts from your favorite fitness apps."
-      strava_description: "Sync runs, rides, and activities from Strava."
+      strava_description: "Sync your runs from Strava."
       garmin_description: "Import workouts from Garmin watches and devices."
       adidas_description: "Sync your runs and training sessions from Adidas Running."
       apple_health_description: "Import health and workout data from Apple Health."
@@ -1091,9 +1034,7 @@ en:
         zero: "No one going yet"
         one: "1 person going"
         other: "%{count} people going"
-      going_badge: "Going"
       choose_distance: "Which distance will you do?"
-      category: "Distance"
       distance_going_count:
         zero: "0 going"
         one: "1 going"
@@ -1124,12 +1065,6 @@ en:
       import_strava: "Import from Strava"
       sign_in_prompt: "Sign in to record that you participated in this event."
       sign_in: "Sign in"
-      results: "Results (%{count})"
-      athlete: "Athlete"
-      distance: "Distance"
-      time: "Time"
-      pace: "Pace"
-      no_results: "No results recorded yet. Be the first!"
 
   # Support / feedback messages
   support:
@@ -1137,7 +1072,6 @@ en:
     feedback_button: "Need help or have a suggestion?"
     help_with:
       integrations: "Having trouble connecting an app? Message us"
-      challenges: "Question about this challenge? Message us"
       events: "Question about this event? Message us"
     fields:
       category: "Type"
@@ -1205,9 +1139,6 @@ en:
   # Switchable features (admins toggle these; catalogue lives in Features)
   features:
     unavailable: "%{feature} is currently unavailable."
-    challenges:
-      name: "Challenges"
-      description: "Challenge list, joining, progress and timelines."
     events:
       name: "Events"
       description: "Event listing and sign-ups."
@@ -1234,8 +1165,6 @@ en:
   enums:
     sports:
       run: "Run"
-      bike: "Bike"
-      soccer: "Soccer"
     challenge_types:
       weekly: "Weekly"
       biweekly: "Bi-weekly"
@@ -1438,8 +1367,6 @@ en:
       no_rewards: "No rewards configured yet."
       leaderboard: "Leaderboard"
       no_participants: "No participants yet. Be the first!"
-      recent_activity: "Recent activity"
-      no_activity: "No activity yet."
       battle_pass: "Battle pass"
       premium: "Premium"
       premium_locked: "Premium rewards require the premium pass."
@@ -1451,7 +1378,6 @@ en:
       special: "Special"
       week_n: "Week %{n}"
       unlocks_at_level: "Unlocks at level %{level}"
-      community: "Community"
       you: "You"
       done: "Done"
       not_yet: "Not yet"
@@ -1472,17 +1398,6 @@ en:
       completed_on: "Completed %{date}"
       claimed: "Collected %{xp} XP."
       nothing_to_claim: "Nothing to collect right now."
-    activity:
-      challenge_completed: "completed a challenge (%{challenge}) · +%{xp} XP"
-      objective_completed: "completed an objective (%{objective}) · +%{xp} XP"
-      level_up: "reached level %{level}"
-      reward_unlocked: "unlocked %{name}"
-      daily_completed: "completed a daily challenge (%{daily}) · +%{xp} XP"
-      special_completed: "completed a special challenge (%{challenge}) · +%{xp} XP"
-      legacy_mission_completed: "completed the legacy mission (%{objective}) · +%{xp} XP"
-      community_milestone: "reached %{percent}% of the %{goal} goal"
-      community_tier_cleared: "cleared %{goal} Level %{tier} — Level %{next_tier} is now open at %{next_target}"
-      season_finalized: "finished the season at level %{level} with %{percent}% complete"
     objectives:
       kinds:
         join_club: "Join a club"
@@ -1554,11 +1469,6 @@ en:
       created: "Message sent! We'll reply here soon."
       message_sent: "Reply sent."
       message_failed: "Could not send your reply. Please try again."
-    challenges:
-      already_joined: "You already joined this challenge."
-      joined: "Joined challenge!"
-      joined_connect_strava: "Joined challenge! Connect Strava in your profile to import workouts automatically."
-      must_join_first: "Join the challenge first to invite friends."
     events:
       going: "You're on the list! Add your result after the event."
       already_going: "You're already on the list for this event."
@@ -1580,11 +1490,6 @@ en:
       connected: "Strava connected successfully!"
       disconnected: "Strava disconnected."
       connect_failed: "We couldn't connect to Strava. Please try again."
-    timeline_post_comments:
-      created: "Comment added!"
-    timeline_posts:
-      created: "Post shared!"
-      must_join: "Join the challenge to view and post on the timeline."
     workouts:
       added: "Workout added!"
       strava_not_connected: "Connect to Strava first from your profile."

@@ -144,7 +144,7 @@ module Seasons
     end
 
     def daily_templates
-      templates = DailyChallengeTemplate.where(season_id: @season.id).order(:key)
+      templates = DailyChallengeTemplate.where(season_id: @season.id).where.not(metric: ChallengeMetrics::RETIRED).order(:key)
       return nil if templates.empty?
 
       templates.map do |template|

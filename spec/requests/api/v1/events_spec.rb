@@ -57,7 +57,7 @@ RSpec.describe "API v1 events", type: :request do
   path "/api/v1/events/{id}" do
     parameter name: :id, in: :path, schema: { type: :integer }
 
-    get "One event: who's going, distance counts and the viewer's participation" do
+    get "One event: how many are going, distance counts and the viewer's participation" do
       tags "Events"
       produces "application/json"
 
@@ -75,7 +75,9 @@ RSpec.describe "API v1 events", type: :request do
         run_test! do
           expect(json_data["distance_counts"]).to eq([ { "distance_km" => 5.0, "count" => 1 }, { "distance_km" => 10.0, "count" => 1 } ])
           expect(json_data["my_participation"]).to include("status" => "going", "selected_distance_km" => 5.0)
-          expect(json_data["participants"].size).to eq(2)
+          expect(json_data["participants_count"]).to eq(2)
+          expect(json_data).not_to have_key("participants")
+          expect(response.body).not_to include("Bia")
           expect(json_data["available_workouts"].size).to eq(1)
         end
       end

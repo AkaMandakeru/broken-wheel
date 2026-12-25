@@ -211,13 +211,13 @@ module Seasons
 
     def validate_metric(metric, path)
       return error(path, "is required") if metric.blank?
-      return if ChallengeMetrics.exists?(metric)
+      return if ChallengeMetrics.available_keys.include?(metric.to_s)
 
-      error(path, "#{metric.inspect} is not a known metric.#{did_you_mean(metric)} All metrics: #{ChallengeMetrics.keys.join(', ')}")
+      error(path, "#{metric.inspect} is not a known metric.#{did_you_mean(metric)} All metrics: #{ChallengeMetrics.available_keys.join(', ')}")
     end
 
     def did_you_mean(metric)
-      close = ChallengeMetrics.keys.select { |k| k.start_with?(metric.to_s[0, 3].to_s) || k.include?(metric.to_s) }
+      close = ChallengeMetrics.available_keys.select { |k| k.start_with?(metric.to_s[0, 3].to_s) || k.include?(metric.to_s) }
       close.any? ? " Did you mean #{close.first(3).map(&:inspect).join(' or ')}?" : ""
     end
 

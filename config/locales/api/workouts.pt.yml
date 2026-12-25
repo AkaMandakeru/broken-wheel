@@ -22,7 +22,7 @@ pt:
         workout:
           attributes:
             sport:
-              inclusion: "deve ser um destes: run, bike, soccer"
+              inclusion: "deve ser run"
             workout_date:
               blank: "não pode ficar em branco"
             distance_km:

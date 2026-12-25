@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# OpenAPI schemas for challenges, timeline, clubs, events, support and
+# OpenAPI schemas for clubs, events, support and
 # moderation (spec/requests/api/v1). Kept beside the specs rather than in
 # swagger_helper.rb, which is shared.
 module SocialSchemas
@@ -20,8 +20,6 @@ module SocialSchemas
 
   def self.list(item) = { type: :object, required: [ "data" ], properties: { data: { type: :array, items: item } } }
 
-  # --- Challenges ------------------------------------------------------------
-
   ATTACHED_WORKOUT = {
     type: :object, nullable: true,
     required: %w[id sport workout_date distance_km duration_minutes],
@@ -31,119 +29,6 @@ module SocialSchemas
       workout_date: { type: :string, format: :date, nullable: true },
       distance_km: NULLABLE_NUMBER,
       duration_minutes: { type: :integer, nullable: true }
-    }
-  }.freeze
-
-  CHALLENGE_REQUIREMENT = {
-    type: :object,
-    required: %w[id metric comparator label target unit],
-    properties: {
-      id: { type: :integer },
-      metric: { type: :string, example: "distance_km" },
-      comparator: { type: :string, enum: ChallengeRequirement::COMPARATORS },
-      label: { type: :string, example: "Run 50 km" },
-      target: { type: :number },
-      unit: NULLABLE_STRING
-    }
-  }.freeze
-
-  CHALLENGE_PARTICIPATION = {
-    type: :object, nullable: true,
-    required: %w[id season_id progress_value percent_complete completed completed_at joined_at requirements],
-    properties: {
-      id: { type: :integer },
-      season_id: { type: :integer, nullable: true, description: "Null for a challenge joined outside any season" },
-      progress_value: { type: :number },
-      percent_complete: { type: :integer, minimum: 0, maximum: 100 },
-      completed: { type: :boolean },
-      completed_at: NULLABLE_DATE_TIME,
-      joined_at: DATE_TIME,
-      requirements: {
-        type: :array,
-        items: {
-          type: :object, required: %w[requirement_id value percent met],
-          properties: {
-            requirement_id: { type: :integer }, value: NULLABLE_NUMBER,
-            percent: { type: :integer }, met: { type: :boolean }
-          }
-        }
-      }
-    }
-  }.freeze
-
-  CHALLENGE = {
-    type: :object,
-    required: %w[id title description challenge_type sport status target_value target_unit starts_at ends_at image requirements my_participation],
-    properties: {
-      id: { type: :integer },
-      key: NULLABLE_STRING,
-      title: { type: :string },
-      description: NULLABLE_STRING,
-      challenge_type: { type: :string, nullable: true, enum: Challenge::CHALLENGE_TYPES + [ nil ] },
-      sport: NULLABLE_STRING,
-      status: NULLABLE_STRING,
-      target_value: NULLABLE_NUMBER,
-      target_unit: NULLABLE_STRING,
-      starts_at: NULLABLE_DATE_TIME,
-      ends_at: NULLABLE_DATE_TIME,
-      image: IMAGE,
-      requirements: { type: :array, items: CHALLENGE_REQUIREMENT },
-      my_participation: CHALLENGE_PARTICIPATION
-    }
-  }.freeze
-
-  CHALLENGE_DETAIL = CHALLENGE.merge(
-    required: CHALLENGE[:required] + %w[season ranking],
-    properties: CHALLENGE[:properties].merge(
-      season: {
-        type: :object, nullable: true, required: %w[id name],
-        description: "The active season the progress and ranking are read in; null for a standalone challenge",
-        properties: { id: { type: :integer }, name: { type: :string } }
-      },
-      ranking: {
-        type: :array,
-        items: {
-          type: :object,
-          required: %w[rank user progress_value percent_complete completed me],
-          properties: {
-            rank: { type: :integer }, user: USER, progress_value: { type: :number },
-            percent_complete: { type: :integer }, completed: { type: :boolean }, me: { type: :boolean }
-          }
-        }
-      }
-    )
-  ).freeze
-
-  CHALLENGE_INVITE = {
-    type: :object, required: %w[invite_code url title message],
-    properties: {
-      invite_code: { type: :string }, url: { type: :string, description: "Web link to the challenge (a universal link)" },
-      title: { type: :string }, message: { type: :string, description: "Suggested text for the share sheet" }
-    }
-  }.freeze
-
-  # --- Timeline --------------------------------------------------------------
-
-  TIMELINE_COMMENT = {
-    type: :object, required: %w[id timeline_post_id content created_at user mine],
-    properties: {
-      id: { type: :integer }, timeline_post_id: { type: :integer }, content: { type: :string },
-      created_at: DATE_TIME, user: USER, mine: { type: :boolean }
-    }
-  }.freeze
-
-  TIMELINE_POST = {
-    type: :object, required: %w[id challenge_id content created_at user mine workout images comments],
-    properties: {
-      id: { type: :integer },
-      challenge_id: { type: :integer },
-      content: NULLABLE_STRING,
-      created_at: DATE_TIME,
-      user: USER,
-      mine: { type: :boolean },
-      workout: ATTACHED_WORKOUT,
-      images: { type: :array, items: { type: :object, additionalProperties: { type: :string }, description: "original, thumb and large URLs" } },
-      comments: { type: :array, items: TIMELINE_COMMENT }
     }
   }.freeze
 
@@ -215,15 +100,11 @@ module SocialSchemas
   }.freeze
 
   EVENT_DETAIL = EVENT.merge(
-    required: EVENT[:required] + %w[distance_counts participants available_workouts],
+    required: EVENT[:required] + %w[distance_counts available_workouts],
     properties: EVENT[:properties].merge(
       distance_counts: {
         type: :array,
         items: { type: :object, required: %w[distance_km count], properties: { distance_km: { type: :number }, count: { type: :integer } } }
-      },
-      participants: {
-        type: :array,
-        items: { type: :object, required: %w[user participation], properties: { user: USER, participation: EVENT_PARTICIPATION } }
       },
       available_workouts: {
         type: :array, items: ATTACHED_WORKOUT,
@@ -287,7 +168,7 @@ module SocialSchemas
     type: :object, required: %w[id reportable_type reportable_id reason status created_at],
     properties: {
       id: { type: :integer },
-      reportable_type: { type: :string, enum: ContentReport::REPORTABLE_TYPES.keys },
+      reportable_type: { type: :string, enum: ContentReport::ACCEPTED_TYPES },
       reportable_id: { type: :integer },
       reason: { type: :string, enum: ContentReport::REASONS },
       details: NULLABLE_STRING,

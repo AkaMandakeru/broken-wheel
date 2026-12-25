@@ -22,15 +22,6 @@
           <% if @user.nickname.present? %>
             <p class="text-gray-500">@<%= @user.nickname %></p>
           <% end %>
-          <% if Array(@user.sports).any? %>
-            <div class="flex flex-wrap gap-2 mt-3">
-              <% Array(@user.sports).each do |sport| %>
-                <span class="text-xs font-medium bg-gray-100 text-gray-700 rounded-full px-3 py-1">
-                  <%= t("enums.sports.#{sport}", default: sport.capitalize) %>
-                </span>
-              <% end %>
-            </div>
-          <% end %>
         </div>
 
         <%= link_to edit_profile_path, class: "shrink-0 inline-flex items-center gap-2 border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50 transition font-medium text-sm" do %>

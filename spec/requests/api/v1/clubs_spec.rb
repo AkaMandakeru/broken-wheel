@@ -12,7 +12,7 @@ RSpec.describe "API v1 clubs", type: :request do
   end
 
   path "/api/v1/clubs" do
-    get "Clubs, biggest first, narrowed to the viewer's sports" do
+    get "Clubs, biggest first" do
       tags "Clubs"
       produces "application/json"
       parameter "$ref" => "#/components/parameters/cursor"
@@ -22,17 +22,18 @@ RSpec.describe "API v1 clubs", type: :request do
         schema SocialSchemas.page(SocialSchemas::CLUB)
 
         before do
-          user.update!(sports: [ "run" ])
           runners = found_club("Runners")
           Clubs::Membership.new(runners, user).join
           found_club("Small runners")
-          found_club("Cyclists", sport: "bike")
+          # From before the app was running-only: still listed, without its sport.
+          found_club("Old club").update_column(:sport, "bike")
         end
 
         run_test! do
-          expect(json_data.pluck("name")).to eq([ "Runners", "Small runners" ])
-          expect(json_data.pluck("member")).to eq([ true, false ])
+          expect(json_data.pluck("name")).to eq([ "Runners", "Old club", "Small runners" ])
+          expect(json_data.pluck("member")).to eq([ true, false, false ])
           expect(json_data.first["member_count"]).to eq(2)
+          expect(json_data.pluck("sport")).to eq([ "run", nil, "run" ])
         end
       end
 

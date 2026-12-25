@@ -32,7 +32,7 @@ module Api
       # refreshed event page.
       def render_event_detail(event, status: :ok)
         participation = current_user.event_participations.includes(:workout).find_by(event_id: event.id)
-        workouts = current_user.workouts.order(workout_date: :desc, id: :desc).limit(WORKOUT_CHOICES) if participation.nil? || participation.going?
+        workouts = current_user.workouts.tracked.order(workout_date: :desc, id: :desc).limit(WORKOUT_CHOICES) if participation.nil? || participation.going?
 
         render_resource EventDetailResource, event, status: status, participation: participation, available_workouts: workouts.to_a
       end

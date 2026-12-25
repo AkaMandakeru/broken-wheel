@@ -19,7 +19,6 @@ class ProfilesController < ApplicationController
   def update
     @user = current_user
     params[:user] ||= {}
-    params[:user][:sports] = params[:user][:sports] || []
     if @user.update(profile_params)
       redirect_to profile_path, notice: t("flashes.profiles.updated")
     else
@@ -30,6 +29,6 @@ class ProfilesController < ApplicationController
   private
 
   def profile_params
-    params.require(:user).permit(*User::PROFILE_ATTRIBUTES, :avatar, sports: [])
+    params.require(:user).permit(*User::PROFILE_ATTRIBUTES, :avatar)
   end
 end

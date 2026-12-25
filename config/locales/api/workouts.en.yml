@@ -22,7 +22,7 @@ en:
         workout:
           attributes:
             sport:
-              inclusion: "must be one of: run, bike, soccer"
+              inclusion: "must be run"
             workout_date:
               blank: "can't be blank"
             distance_km:

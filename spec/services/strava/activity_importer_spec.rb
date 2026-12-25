@@ -56,23 +56,16 @@ RSpec.describe Strava::ActivityImporter do
       expect(user.workouts.find_by(external_id: "1").sport).to eq("run")
     end
 
-    it "maps Ride to bike" do
-      run_import(strava_activity(id: 2, sport_type: "Ride"))
-      expect(user.workouts.find_by(external_id: "2").sport).to eq("bike")
-    end
-
-    it "maps MountainBikeRide to bike" do
-      run_import(strava_activity(id: 3, sport_type: "MountainBikeRide"))
-      expect(user.workouts.find_by(external_id: "3").sport).to eq("bike")
-    end
-
-    it "maps Soccer to soccer" do
-      run_import(strava_activity(id: 4, sport_type: "Soccer"))
-      expect(user.workouts.find_by(external_id: "4").sport).to eq("soccer")
+    it "skips every sport but running" do
+      %w[Ride MountainBikeRide VirtualRide Soccer].each_with_index do |sport_type, index|
+        result = run_import(strava_activity(id: index + 2, sport_type: sport_type))
+        expect(result).to have_attributes(imported: 0, skipped: 1)
+      end
+      expect(user.workouts).to be_empty
     end
 
     it "is idempotent across reruns" do
-      activity = strava_activity(id: 99, sport_type: "Ride", distance: 10_000.0, moving_time: 1200)
+      activity = strava_activity(id: 99, sport_type: "Run", distance: 10_000.0, moving_time: 1200)
       run_import(activity)
       expect { run_import(activity) }.not_to change { user.workouts.count }
     end
@@ -165,12 +158,6 @@ RSpec.describe Strava::ActivityImporter do
       participation.update!(completed_at: Time.current)
       run_import(strava_activity(id: 201, sport_type: "Run"))
       workout = user.workouts.find_by(external_id: "201")
-      expect(workout.challenge_participation).to be_nil
-    end
-
-    it "does not assign when sport does not match" do
-      run_import(strava_activity(id: 202, sport_type: "Ride"))
-      workout = user.workouts.find_by(external_id: "202")
       expect(workout.challenge_participation).to be_nil
     end
 

@@ -10,13 +10,12 @@ class EventsController < ApplicationController
   end
 
   def show
-    @participations = @event.event_participations.includes(:user, :workout)
     @distance_counts = @event.participation_counts_by_distance
 
     if user_signed_in?
       @participation = current_user.event_participations.find_by(event_id: @event.id)
       if @participation.nil? || @participation.going?
-        @available_workouts = current_user.workouts.order(workout_date: :desc).limit(50)
+        @available_workouts = current_user.workouts.tracked.order(workout_date: :desc).limit(50)
       end
     end
   end

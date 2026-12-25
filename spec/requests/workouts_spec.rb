@@ -34,6 +34,14 @@ RSpec.describe "Workouts", type: :request do
       expect(response.body).to include("30")
     end
 
+    it "leaves out rides from before the app was running-only" do
+      user.workouts.create!(sport: "bike", distance_km: 77.7, duration_minutes: 90, workout_date: Date.current, provider: "strava", external_id: "9")
+      sign_in user
+      get workouts_path
+
+      expect(response.body).not_to include("77.7")
+    end
+
     it "shows Browse Strava button when connected" do
       user.create_strava_token!(access_token: "a", refresh_token: "r", expires_at: 1.hour.from_now.to_i)
       sign_in user
@@ -73,7 +81,6 @@ RSpec.describe "Workouts", type: :request do
       expect {
         post workouts_path, params: {
           workout: {
-            sport: "run",
             distance_km_input: "10",
             distance_m_input: "0",
             duration_hours_input: "0",
@@ -107,7 +114,8 @@ RSpec.describe "Workouts", type: :request do
 
       activities = [
         double(id: 1, sport_type: "Run", name: "Morning Run", distance: 5000.0,
-               moving_time: 1800, start_date_local: Time.zone.now, start_date: Time.zone.now)
+               moving_time: 1800, start_date_local: Time.zone.now, start_date: Time.zone.now),
+        double(id: 2, sport_type: "Ride", name: "Morning Ride")
       ]
 
       service = instance_double(StravaService)
@@ -118,6 +126,7 @@ RSpec.describe "Workouts", type: :request do
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("Morning Run")
+      expect(response.body).not_to include("Morning Ride")
       expect(response.body).to include("5.0")
     end
 
