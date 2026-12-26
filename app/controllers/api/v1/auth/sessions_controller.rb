@@ -18,6 +18,8 @@ module Api
           user = User.find_for_authentication(email: params[:email].to_s.downcase.strip)
 
           if user&.valid_for_authentication? { user.valid_password?(params[:password].to_s) } && user.active_for_authentication?
+            # Devise does this from a Warden hook, which the API never runs.
+            user.reset_failed_attempts!
             tokens = ApiSession.start!(user, **device_attributes)
             track_event "api.session.created", user_id: user.id, platform: tokens.session.platform
             render_resource SessionResource, tokens, status: :created

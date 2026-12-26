@@ -55,6 +55,15 @@ RSpec.describe "API v1 auth sessions", type: :request do
     expect(json_error_code).to eq("account_locked")
   end
 
+  it "forgets earlier wrong passwords after a successful login, like the web" do
+    user.update_columns(failed_attempts: Devise.maximum_attempts - 2)
+
+    post "/api/v1/auth/login", params: { email: user.email, password: "secret123" }, as: :json
+
+    expect(response).to have_http_status(:created)
+    expect(user.reload.failed_attempts).to eq(0)
+  end
+
   it "answers in the language the app asks for" do
     post "/api/v1/auth/login", params: { email: user.email, password: "nope" }, as: :json,
                                headers: { "Accept-Language" => "pt-BR,pt;q=0.9" }
