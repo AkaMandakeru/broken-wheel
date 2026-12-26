@@ -63,6 +63,9 @@ gem "strava-ruby-client"
 gem "omniauth-rails_csrf_protection"
 gem "httparty"
 
+# Verifies the ID tokens Google and Apple issue to the mobile app
+gem "jwt", "~> 3.0"
+
 # Web Push notifications (VAPID)
 gem "web-push"
 

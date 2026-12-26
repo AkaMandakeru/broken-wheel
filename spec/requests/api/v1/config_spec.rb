@@ -39,7 +39,7 @@ RSpec.describe "API v1 config", type: :request do
         schema type: :object, required: [ "data" ], properties: {
           data: {
             type: :object,
-            required: %w[features unavailable_features features_version locales default_locale links],
+            required: %w[features unavailable_features features_version locales default_locale social_providers links],
             properties: {
               min_supported_version: { type: :string, nullable: true },
               features: { type: :array, items: feature_schema },
@@ -50,6 +50,7 @@ RSpec.describe "API v1 config", type: :request do
               features_version: { type: :string },
               locales: { type: :array, items: { type: :string } },
               default_locale: { type: :string },
+              social_providers: { type: :array, items: { type: :string, enum: SocialLogin::PROVIDERS.keys } },
               links: { type: :object, additionalProperties: { type: :string, nullable: true } }
             }
           }

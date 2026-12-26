@@ -7,6 +7,10 @@ pt:
       invalid_signed_id: "Essa referência de arquivo não é válida."
       unauthorized: "Entre novamente na sua conta."
       invalid_credentials: "E-mail ou senha incorretos."
+      invalid_social_token: "Não foi possível entrar dessa forma. Tente de novo."
+      social_provider_unavailable: "Essa forma de entrar está indisponível no momento."
+      social_email_unverified: "Sua conta não tem um e-mail verificado. Cadastre-se com e-mail e senha."
+      account_link_required: "Você já tem uma conta com este e-mail. Digite a senha dela uma vez para conectá-las."
       account_locked: "Sua conta foi bloqueada após muitas tentativas. Verifique seu e-mail para desbloqueá-la ou tente de novo em uma hora."
       invalid_refresh_token: "Sua sessão terminou. Entre novamente."
       rate_limited: "Muitas tentativas. Aguarde um momento e tente de novo."
@@ -18,6 +22,8 @@ pt:
       idempotency_key_in_progress: "Esta requisição ainda está sendo processada."
       invalid_upload: "Essa imagem não pode ser enviada."
       forbidden: "Você não pode fazer isso."
+    social:
+      default_first_name: "Corredor"
     uploads:
       checksum_missing: "está faltando"
       bad_purpose: "não é um envio suportado"

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_25_200000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -93,10 +93,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
     t.bigint "invited_by_id"
     t.integer "points", default: 0, null: false
     t.decimal "progress_value", precision: 10, scale: 2, default: "0.0"
-    t.jsonb "requirement_progress", default: {}, null: false
-    t.bigint "season_id"
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
+    t.jsonb "requirement_progress", default: {}, null: false
+    t.bigint "season_id"
     t.index ["challenge_id"], name: "index_challenge_participations_on_challenge_id"
     t.index ["invite_code"], name: "index_challenge_participations_on_invite_code", unique: true
     t.index ["invited_by_id"], name: "index_challenge_participations_on_invited_by_id"
@@ -108,14 +108,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
 
   create_table "challenge_requirements", force: :cascade do |t|
     t.bigint "challenge_id", null: false
-    t.string "comparator", default: "gte", null: false
-    t.datetime "created_at", null: false
-    t.string "label_key"
-    t.string "metric", null: false
-    t.jsonb "options", default: {}, null: false
     t.integer "position", default: 0, null: false
+    t.string "metric", null: false
+    t.string "comparator", default: "gte", null: false
     t.decimal "target", precision: 12, scale: 2, null: false
     t.string "unit"
+    t.jsonb "options", default: {}, null: false
+    t.string "label_key"
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["challenge_id", "position"], name: "index_challenge_requirements_on_challenge_id_and_position"
     t.index ["challenge_id"], name: "index_challenge_requirements_on_challenge_id"
@@ -126,7 +126,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
     t.datetime "created_at", null: false
     t.text "description"
     t.datetime "ends_at"
-    t.string "key"
     t.string "sport"
     t.datetime "starts_at"
     t.string "status"
@@ -134,6 +133,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
     t.decimal "target_value"
     t.string "title"
     t.datetime "updated_at", null: false
+    t.string "key"
     t.index ["key"], name: "index_challenges_on_key", unique: true
   end
 
@@ -159,13 +159,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
   end
 
   create_table "coin_transactions", force: :cascade do |t|
+    t.bigint "user_id", null: false
     t.integer "amount", null: false
-    t.datetime "created_at", null: false
-    t.jsonb "metadata", default: {}, null: false
     t.string "reason", null: false
     t.string "reason_key", null: false
+    t.jsonb "metadata", default: {}, null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "user_id", null: false
     t.index ["user_id", "reason_key"], name: "index_coin_transactions_on_user_id_and_reason_key", unique: true
     t.index ["user_id"], name: "index_coin_transactions_on_user_id"
   end
@@ -191,32 +191,32 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
   end
 
   create_table "cosmetics", force: :cascade do |t|
-    t.boolean "animated", default: false, null: false
-    t.datetime "created_at", null: false
-    t.string "css_class"
-    t.string "icon"
     t.string "key", null: false
     t.string "kind", null: false
     t.string "name"
-    t.integer "position", default: 0, null: false
     t.string "rarity", default: "common", null: false
+    t.string "css_class"
+    t.string "icon"
+    t.boolean "animated", default: false, null: false
     t.boolean "renderable", default: true, null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "position", default: 0, null: false
     t.index ["key"], name: "index_cosmetics_on_key", unique: true
     t.index ["kind", "position"], name: "index_cosmetics_on_kind_and_position"
     t.index ["kind"], name: "index_cosmetics_on_kind"
   end
 
   create_table "daily_challenge_assignments", force: :cascade do |t|
-    t.date "challenge_date", null: false
-    t.integer "coin_awarded", default: 0, null: false
-    t.datetime "completed_at"
-    t.datetime "created_at", null: false
-    t.bigint "daily_challenge_template_id", null: false
-    t.bigint "season_id", null: false
-    t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
+    t.bigint "season_id", null: false
+    t.bigint "daily_challenge_template_id", null: false
+    t.date "challenge_date", null: false
+    t.datetime "completed_at"
     t.integer "xp_awarded", default: 0, null: false
+    t.integer "coin_awarded", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["daily_challenge_template_id"], name: "idx_daily_assignments_template"
     t.index ["season_id", "challenge_date"], name: "idx_on_season_id_challenge_date_dfeac51cb3"
     t.index ["season_id"], name: "index_daily_challenge_assignments_on_season_id"
@@ -225,19 +225,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
   end
 
   create_table "daily_challenge_templates", force: :cascade do |t|
-    t.boolean "active", default: true, null: false
-    t.integer "coin_reward", default: 25, null: false
-    t.datetime "created_at", null: false
+    t.bigint "season_id"
     t.string "key", null: false
     t.string "metric", null: false
-    t.jsonb "options", default: {}, null: false
-    t.boolean "requires_start_time", default: false, null: false
-    t.bigint "season_id"
-    t.string "sport"
     t.decimal "target", precision: 12, scale: 2, null: false
-    t.datetime "updated_at", null: false
-    t.integer "weight", default: 1, null: false
+    t.jsonb "options", default: {}, null: false
+    t.string "sport"
     t.integer "xp_reward", default: 50, null: false
+    t.integer "coin_reward", default: 25, null: false
+    t.integer "weight", default: 1, null: false
+    t.boolean "active", default: true, null: false
+    t.boolean "requires_start_time", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["season_id", "key"], name: "index_daily_challenge_templates_on_season_id_and_key", unique: true
     t.index ["season_id"], name: "index_daily_challenge_templates_on_season_id"
   end
@@ -256,14 +256,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
   end
 
   create_table "event_participations", force: :cascade do |t|
-    t.string "bib_number"
-    t.datetime "created_at", null: false
-    t.bigint "event_id", null: false
-    t.text "notes"
-    t.decimal "selected_distance_km"
-    t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
+    t.bigint "event_id", null: false
     t.bigint "workout_id"
+    t.string "bib_number"
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.decimal "selected_distance_km"
     t.index ["event_id"], name: "index_event_participations_on_event_id"
     t.index ["user_id", "event_id"], name: "index_event_participations_on_user_id_and_event_id", unique: true
     t.index ["user_id"], name: "index_event_participations_on_user_id"
@@ -271,29 +271,29 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
   end
 
   create_table "events", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.text "description"
-    t.decimal "distance_km"
-    t.jsonb "distances", default: [], null: false
-    t.datetime "event_date"
-    t.integer "event_participations_count", default: 0, null: false
-    t.string "location"
-    t.bigint "season_id"
-    t.string "sport"
-    t.string "status", default: "upcoming", null: false
     t.string "title", null: false
+    t.text "description"
+    t.string "sport"
+    t.datetime "event_date"
+    t.string "location"
+    t.decimal "distance_km"
+    t.string "status", default: "upcoming", null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "event_participations_count", default: 0, null: false
+    t.jsonb "distances", default: [], null: false
+    t.bigint "season_id"
     t.index ["event_date"], name: "index_events_on_event_date"
     t.index ["season_id"], name: "index_events_on_season_id"
     t.index ["status"], name: "index_events_on_status"
   end
 
   create_table "feature_flags", force: :cascade do |t|
-    t.datetime "created_at", null: false
+    t.string "key", null: false
+    t.boolean "enabled", default: true, null: false
     t.datetime "disabled_at"
     t.string "disabled_by"
-    t.boolean "enabled", default: true, null: false
-    t.string "key", null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["key"], name: "index_feature_flags_on_key", unique: true
   end
@@ -312,37 +312,37 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
   end
 
   create_table "push_subscriptions", force: :cascade do |t|
-    t.string "auth_key", null: false
-    t.datetime "created_at", null: false
+    t.bigint "user_id", null: false
     t.string "endpoint", null: false
     t.string "p256dh_key", null: false
-    t.datetime "updated_at", null: false
+    t.string "auth_key", null: false
     t.string "user_agent"
-    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["endpoint"], name: "index_push_subscriptions_on_endpoint", unique: true
     t.index ["user_id"], name: "index_push_subscriptions_on_user_id"
   end
 
   create_table "season_activities", force: :cascade do |t|
-    t.datetime "created_at", null: false
+    t.bigint "season_id", null: false
+    t.bigint "user_id"
     t.string "kind", null: false
     t.jsonb "metadata", default: {}, null: false
-    t.bigint "season_id", null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "user_id"
     t.index ["season_id", "created_at"], name: "index_season_activities_on_season_id_and_created_at"
     t.index ["season_id"], name: "index_season_activities_on_season_id"
     t.index ["user_id"], name: "index_season_activities_on_user_id"
   end
 
   create_table "season_challenge_completions", force: :cascade do |t|
-    t.datetime "claimed_at"
+    t.bigint "season_participation_id", null: false
+    t.bigint "season_challenge_id", null: false
+    t.integer "xp_awarded", default: 0, null: false
     t.datetime "completed_at", null: false
     t.datetime "created_at", null: false
-    t.bigint "season_challenge_id", null: false
-    t.bigint "season_participation_id", null: false
     t.datetime "updated_at", null: false
-    t.integer "xp_awarded", default: 0, null: false
+    t.datetime "claimed_at"
     t.index ["season_challenge_id"], name: "index_season_challenge_completions_on_season_challenge_id"
     t.index ["season_participation_id", "claimed_at"], name: "idx_season_completions_claim_state"
     t.index ["season_participation_id", "season_challenge_id"], name: "idx_season_completions_unique", unique: true
@@ -350,21 +350,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
   end
 
   create_table "season_challenges", force: :cascade do |t|
-    t.string "category", default: "standard", null: false
-    t.bigint "challenge_id", null: false
-    t.integer "coin_reward", default: 0, null: false
-    t.datetime "created_at", null: false
-    t.datetime "ends_at"
-    t.integer "fragment_reward", default: 0, null: false
-    t.integer "position", default: 0, null: false
-    t.datetime "reminder_sent_at"
-    t.boolean "required", default: false, null: false
     t.bigint "season_id", null: false
-    t.datetime "starts_at"
-    t.integer "unlock_level", default: 0, null: false
-    t.datetime "updated_at", null: false
-    t.integer "week_index"
+    t.bigint "challenge_id", null: false
+    t.integer "position", default: 0, null: false
+    t.boolean "required", default: false, null: false
     t.integer "xp_reward", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "category", default: "standard", null: false
+    t.integer "unlock_level", default: 0, null: false
+    t.integer "coin_reward", default: 0, null: false
+    t.integer "fragment_reward", default: 0, null: false
+    t.integer "week_index"
+    t.datetime "starts_at"
+    t.datetime "ends_at"
+    t.datetime "reminder_sent_at"
     t.index ["challenge_id"], name: "index_season_challenges_on_challenge_id"
     t.index ["season_id", "category"], name: "index_season_challenges_on_season_id_and_category"
     t.index ["season_id", "challenge_id"], name: "index_season_challenges_on_season_id_and_challenge_id", unique: true
@@ -372,92 +372,92 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
   end
 
   create_table "season_community_goals", force: :cascade do |t|
-    t.decimal "base_target_value", precision: 14, scale: 2
+    t.bigint "season_id", null: false
+    t.string "key", null: false
+    t.string "metric", null: false
+    t.decimal "target_value", precision: 14, scale: 2, null: false
+    t.decimal "current_value", precision: 14, scale: 2, default: "0.0", null: false
+    t.string "target_mode", default: "fixed", null: false
+    t.decimal "per_participant", precision: 10, scale: 2
     t.datetime "computed_at"
     t.datetime "created_at", null: false
-    t.decimal "current_value", precision: 14, scale: 2, default: "0.0", null: false
-    t.string "key", null: false
-    t.integer "max_tiers"
-    t.string "metric", null: false
-    t.decimal "per_participant", precision: 10, scale: 2
-    t.bigint "season_id", null: false
-    t.string "target_mode", default: "fixed", null: false
-    t.decimal "target_value", precision: 14, scale: 2, null: false
-    t.integer "tier", default: 1, null: false
-    t.integer "tier_coin_reward", default: 0, null: false
-    t.decimal "tier_started_value", precision: 14, scale: 2, default: "0.0", null: false
-    t.decimal "tier_target_value", precision: 14, scale: 2
     t.datetime "updated_at", null: false
+    t.integer "tier", default: 1, null: false
+    t.decimal "base_target_value", precision: 14, scale: 2
+    t.decimal "tier_started_value", precision: 14, scale: 2, default: "0.0", null: false
+    t.integer "tier_coin_reward", default: 0, null: false
+    t.integer "max_tiers"
+    t.decimal "tier_target_value", precision: 14, scale: 2
     t.index ["season_id", "key"], name: "index_season_community_goals_on_season_id_and_key", unique: true
     t.index ["season_id"], name: "index_season_community_goals_on_season_id"
   end
 
   create_table "season_community_milestones", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.integer "percent", null: false
-    t.datetime "reached_at"
     t.bigint "season_community_goal_id", null: false
-    t.bigint "season_reward_id"
+    t.integer "percent", null: false
     t.decimal "threshold", precision: 14, scale: 2, null: false
-    t.integer "tier", default: 1, null: false
+    t.bigint "season_reward_id"
+    t.datetime "reached_at"
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "tier", default: 1, null: false
     t.index ["season_community_goal_id", "tier", "percent"], name: "idx_community_milestones_unique", unique: true
     t.index ["season_community_goal_id"], name: "idx_community_milestones_goal"
     t.index ["season_reward_id"], name: "index_season_community_milestones_on_season_reward_id"
   end
 
   create_table "season_objective_completions", force: :cascade do |t|
+    t.bigint "season_participation_id", null: false
+    t.bigint "season_objective_id", null: false
+    t.integer "xp_awarded", default: 0, null: false
     t.datetime "completed_at", null: false
     t.datetime "created_at", null: false
-    t.bigint "season_objective_id", null: false
-    t.bigint "season_participation_id", null: false
     t.datetime "updated_at", null: false
-    t.integer "xp_awarded", default: 0, null: false
     t.index ["season_objective_id"], name: "index_season_objective_completions_on_season_objective_id"
     t.index ["season_participation_id", "season_objective_id"], name: "idx_season_objective_completions_unique", unique: true
     t.index ["season_participation_id"], name: "index_season_objective_completions_on_season_participation_id"
   end
 
   create_table "season_objectives", force: :cascade do |t|
-    t.integer "coin_reward", default: 0, null: false
-    t.datetime "created_at", null: false
-    t.integer "fragment_reward", default: 0, null: false
-    t.string "icon"
+    t.bigint "season_id", null: false
     t.string "kind", null: false
-    t.string "metric"
-    t.string "name"
-    t.jsonb "options", default: {}, null: false
+    t.integer "xp_reward", default: 0, null: false
+    t.integer "target", default: 1, null: false
     t.integer "position", default: 0, null: false
     t.boolean "required", default: false, null: false
-    t.bigint "season_id", null: false
-    t.integer "target", default: 1, null: false
-    t.string "track", default: "standard", null: false
+    t.string "name"
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "xp_reward", default: 0, null: false
+    t.string "track", default: "standard", null: false
+    t.string "metric"
+    t.jsonb "options", default: {}, null: false
+    t.string "icon"
+    t.integer "fragment_reward", default: 0, null: false
+    t.integer "coin_reward", default: 0, null: false
     t.index ["season_id", "track"], name: "index_season_objectives_on_season_id_and_track"
     t.index ["season_id"], name: "index_season_objectives_on_season_id"
   end
 
   create_table "season_participations", force: :cascade do |t|
-    t.integer "activities_count", default: 0, null: false
-    t.integer "best_5k_seconds"
-    t.integer "coins_earned", default: 0, null: false
-    t.integer "completion_percent", default: 0, null: false
-    t.datetime "created_at", null: false
-    t.decimal "elevation_gain_m", precision: 10, scale: 1, default: "0.0", null: false
-    t.datetime "last_recalculated_at"
-    t.integer "level", default: 1, null: false
-    t.integer "longest_streak_days", default: 0, null: false
-    t.integer "medal_fragments", default: 0, null: false
-    t.boolean "premium", default: false, null: false
-    t.datetime "premium_granted_at"
-    t.integer "sandbox_xp", default: 0, null: false
     t.bigint "season_id", null: false
-    t.decimal "total_distance_km", precision: 10, scale: 2, default: "0.0", null: false
-    t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
     t.integer "xp", default: 0, null: false
+    t.integer "level", default: 1, null: false
     t.jsonb "xp_breakdown", default: {}, null: false
+    t.datetime "last_recalculated_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "premium", default: false, null: false
+    t.datetime "premium_granted_at"
+    t.decimal "total_distance_km", precision: 10, scale: 2, default: "0.0", null: false
+    t.integer "activities_count", default: 0, null: false
+    t.decimal "elevation_gain_m", precision: 10, scale: 1, default: "0.0", null: false
+    t.integer "longest_streak_days", default: 0, null: false
+    t.integer "best_5k_seconds"
+    t.integer "completion_percent", default: 0, null: false
+    t.integer "medal_fragments", default: 0, null: false
+    t.integer "coins_earned", default: 0, null: false
+    t.integer "sandbox_xp", default: 0, null: false
     t.index ["season_id", "activities_count"], name: "index_season_participations_on_season_id_and_activities_count"
     t.index ["season_id", "best_5k_seconds"], name: "index_season_participations_on_season_id_and_best_5k_seconds"
     t.index ["season_id", "elevation_gain_m"], name: "index_season_participations_on_season_id_and_elevation_gain_m"
@@ -470,10 +470,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
   end
 
   create_table "season_reward_grants", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.datetime "granted_at", null: false
     t.bigint "season_participation_id", null: false
     t.bigint "season_reward_id", null: false
+    t.datetime "granted_at", null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["season_participation_id", "season_reward_id"], name: "idx_season_reward_grants_unique", unique: true
     t.index ["season_participation_id"], name: "index_season_reward_grants_on_season_participation_id"
@@ -481,22 +481,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
   end
 
   create_table "season_rewards", force: :cascade do |t|
-    t.boolean "claimable", default: false, null: false
-    t.integer "coins", default: 0, null: false
-    t.datetime "created_at", null: false
-    t.datetime "joined_from"
-    t.datetime "joined_until"
-    t.integer "level"
-    t.string "name"
-    t.jsonb "payload", default: {}, null: false
-    t.integer "position", default: 0, null: false
-    t.string "reward_key", null: false
-    t.string "reward_type", null: false
     t.bigint "season_id", null: false
+    t.integer "level"
+    t.string "reward_type", null: false
+    t.string "reward_key", null: false
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.string "track", default: "free", null: false
+    t.integer "coins", default: 0, null: false
+    t.integer "position", default: 0, null: false
+    t.jsonb "payload", default: {}, null: false
     t.string "unlock_kind", default: "level", null: false
     t.integer "unlock_value"
-    t.datetime "updated_at", null: false
+    t.datetime "joined_from"
+    t.datetime "joined_until"
+    t.boolean "claimable", default: false, null: false
     t.index ["season_id", "level"], name: "index_season_rewards_on_season_id_and_level"
     t.index ["season_id", "unlock_kind", "unlock_value"], name: "index_season_rewards_on_unlock"
     t.index ["season_id", "unlock_kind"], name: "index_season_rewards_on_season_id_and_unlock_kind"
@@ -504,24 +504,24 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
   end
 
   create_table "seasons", force: :cascade do |t|
-    t.datetime "announced_at"
-    t.datetime "created_at", null: false
-    t.decimal "curve_exponent", precision: 4, scale: 2, default: "1.5", null: false
-    t.text "description"
-    t.datetime "ends_at"
-    t.datetime "finalized_at"
     t.string "key"
+    t.string "name", null: false
+    t.text "description"
+    t.string "theme", default: "default", null: false
+    t.string "status", default: "upcoming", null: false
+    t.datetime "starts_at"
+    t.datetime "ends_at"
+    t.decimal "xp_multiplier", precision: 5, scale: 2, default: "1.0", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.jsonb "level_curve", default: [], null: false
     t.integer "max_level", default: 5, null: false
-    t.string "name", null: false
-    t.string "slogan"
-    t.datetime "starts_at"
-    t.string "status", default: "upcoming", null: false
-    t.string "theme", default: "default", null: false
     t.string "time_zone", default: "America/Sao_Paulo", null: false
+    t.string "slogan"
+    t.datetime "finalized_at"
     t.integer "top_level_xp"
-    t.datetime "updated_at", null: false
-    t.decimal "xp_multiplier", precision: 5, scale: 2, default: "1.0", null: false
+    t.decimal "curve_exponent", precision: 4, scale: 2, default: "1.5", null: false
+    t.datetime "announced_at"
     t.index ["key"], name: "index_seasons_on_key", unique: true
     t.index ["status"], name: "index_seasons_on_status"
   end
@@ -671,26 +671,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
   end
 
   create_table "support_messages", force: :cascade do |t|
-    t.text "body", null: false
-    t.datetime "created_at", null: false
-    t.boolean "from_admin", default: false, null: false
     t.bigint "support_ticket_id", null: false
-    t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
+    t.text "body", null: false
+    t.boolean "from_admin", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["support_ticket_id"], name: "index_support_messages_on_support_ticket_id"
     t.index ["user_id"], name: "index_support_messages_on_user_id"
   end
 
   create_table "support_tickets", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "subject"
     t.string "category", default: "general", null: false
-    t.datetime "created_at", null: false
-    t.datetime "last_message_at"
     t.string "source", default: "general", null: false
     t.string "status", default: "open", null: false
-    t.string "subject"
+    t.datetime "last_message_at"
     t.integer "support_messages_count", default: 0, null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "user_id", null: false
     t.index ["last_message_at"], name: "index_support_tickets_on_last_message_at"
     t.index ["status"], name: "index_support_tickets_on_status"
     t.index ["user_id"], name: "index_support_tickets_on_user_id"
@@ -743,34 +743,42 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
   end
 
   create_table "user_cosmetics", force: :cascade do |t|
+    t.bigint "user_id", null: false
     t.bigint "cosmetic_id", null: false
-    t.datetime "created_at", null: false
     t.string "source"
     t.datetime "unlocked_at", null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "user_id", null: false
     t.index ["cosmetic_id"], name: "index_user_cosmetics_on_cosmetic_id"
     t.index ["user_id", "cosmetic_id"], name: "index_user_cosmetics_on_user_id_and_cosmetic_id", unique: true
     t.index ["user_id"], name: "index_user_cosmetics_on_user_id"
   end
 
-  create_table "user_xp_boosts", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.datetime "ends_at", null: false
-    t.decimal "multiplier", precision: 4, scale: 2, default: "2.0", null: false
-    t.string "source_key", null: false
-    t.datetime "starts_at", null: false
-    t.datetime "updated_at", null: false
+  create_table "user_identities", force: :cascade do |t|
     t.bigint "user_id", null: false
+    t.string "provider", null: false
+    t.string "uid", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["provider", "uid"], name: "index_user_identities_on_provider_and_uid", unique: true
+    t.index ["user_id", "provider"], name: "index_user_identities_on_user_id_and_provider", unique: true
+  end
+
+  create_table "user_xp_boosts", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.decimal "multiplier", precision: 4, scale: 2, default: "2.0", null: false
+    t.datetime "starts_at", null: false
+    t.datetime "ends_at", null: false
+    t.string "source_key", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["user_id", "source_key"], name: "index_user_xp_boosts_on_user_id_and_source_key", unique: true
     t.index ["user_id"], name: "index_user_xp_boosts_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
     t.string "address"
-    t.boolean "admin", default: false, null: false
     t.string "blood_type"
-    t.integer "coins", default: 0, null: false
     t.datetime "confirmation_sent_at"
     t.string "confirmation_token"
     t.datetime "confirmed_at"
@@ -778,11 +786,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
     t.string "document"
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
-    t.jsonb "equipped_cosmetics", default: {}, null: false
     t.integer "failed_attempts", default: 0, null: false
     t.string "first_name", null: false
     t.string "last_name", null: false
-    t.integer "lifetime_xp", default: 0, null: false
     t.datetime "locked_at"
     t.string "nickname"
     t.string "phone"
@@ -791,13 +797,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
     t.datetime "reset_password_sent_at"
     t.string "reset_password_token"
     t.jsonb "sports", default: []
-    t.string "theme"
-    t.string "title"
-    t.jsonb "titles", default: [], null: false
     t.string "unconfirmed_email"
     t.string "unlock_token"
-    t.jsonb "unlocked_themes", default: [], null: false
     t.datetime "updated_at", null: false
+    t.boolean "admin", default: false, null: false
+    t.string "title"
+    t.jsonb "titles", default: [], null: false
+    t.integer "lifetime_xp", default: 0, null: false
+    t.jsonb "unlocked_themes", default: [], null: false
+    t.string "theme"
+    t.integer "coins", default: 0, null: false
+    t.jsonb "equipped_cosmetics", default: {}, null: false
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
@@ -805,26 +815,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
   end
 
   create_table "workouts", force: :cascade do |t|
-    t.integer "calories"
     t.bigint "challenge_participation_id"
     t.datetime "created_at", null: false
     t.decimal "distance_km"
     t.integer "duration_minutes"
-    t.integer "elapsed_time_seconds"
-    t.decimal "elevation_gain_m", precision: 8, scale: 1
     t.string "external_id"
-    t.integer "moving_time_seconds"
     t.string "provider"
     t.jsonb "raw_data"
-    t.string "route_signature"
     t.string "sport"
-    t.integer "start_minute_of_day"
-    t.boolean "start_time_known", default: false, null: false
-    t.datetime "started_at"
-    t.datetime "started_at_local"
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
     t.date "workout_date"
+    t.datetime "started_at_local"
+    t.datetime "started_at"
+    t.boolean "start_time_known", default: false, null: false
+    t.integer "start_minute_of_day"
+    t.decimal "elevation_gain_m", precision: 8, scale: 1
+    t.integer "calories"
+    t.integer "moving_time_seconds"
+    t.integer "elapsed_time_seconds"
+    t.string "route_signature"
     t.index ["challenge_participation_id"], name: "index_workouts_on_challenge_participation_id"
     t.index ["user_id", "provider", "external_id"], name: "index_workouts_on_user_provider_external_id", unique: true, where: "((provider IS NOT NULL) AND (external_id IS NOT NULL))"
     t.index ["user_id", "started_at_local"], name: "index_workouts_on_user_id_and_started_at_local"
@@ -898,6 +908,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_24_120200) do
   add_foreign_key "user_blocks", "users", column: "blocker_id"
   add_foreign_key "user_cosmetics", "cosmetics"
   add_foreign_key "user_cosmetics", "users"
+  add_foreign_key "user_identities", "users"
   add_foreign_key "user_xp_boosts", "users"
   add_foreign_key "workouts", "challenge_participations"
   add_foreign_key "workouts", "users"

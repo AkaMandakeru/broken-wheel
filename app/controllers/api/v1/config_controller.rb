@@ -19,9 +19,9 @@ module Api
 
       def show
         legal = legal_links
-        # The legal links are in the ETag so a change to them reaches apps
-        # holding a cached copy, not just a feature switch.
-        return unless stale?(etag: [ Api::FeatureSet.version, Api::AppVersion.minimum, I18n.locale, legal ])
+        # The legal links and login providers are in the ETag so a change to them
+        # reaches apps holding a cached copy, not just a feature switch.
+        return unless stale?(etag: [ Api::FeatureSet.version, Api::AppVersion.minimum, I18n.locale, legal, SocialLogin.providers ])
 
         render_data({
           min_supported_version: Api::AppVersion.minimum,
@@ -34,6 +34,8 @@ module Api
           features_version: Api::FeatureSet.version,
           locales: I18n.available_locales.map(&:to_s),
           default_locale: I18n.default_locale.to_s,
+          # Which "Continue with…" buttons this server can honour.
+          social_providers: SocialLogin.providers,
           links: {
             web: root_url,
             password_reset: new_user_password_url,

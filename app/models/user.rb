@@ -30,6 +30,7 @@ class User < ApplicationRecord
   has_many :user_xp_boosts, dependent: :destroy
   # Mobile API
   has_many :api_sessions, dependent: :delete_all
+  has_many :user_identities, dependent: :delete_all
   has_many :device_tokens, dependent: :delete_all
   has_many :idempotency_keys, dependent: :delete_all
   has_many :content_reports, foreign_key: :reporter_id, dependent: :delete_all, inverse_of: :reporter
