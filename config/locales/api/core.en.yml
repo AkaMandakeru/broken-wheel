@@ -7,6 +7,10 @@ en:
       invalid_signed_id: "That file reference is not valid."
       unauthorized: "Please sign in again."
       invalid_credentials: "Wrong email or password."
+      invalid_social_token: "That sign-in didn't work. Please try again."
+      social_provider_unavailable: "That sign-in option is unavailable right now."
+      social_email_unverified: "Your account there has no verified email. Sign up with email and password instead."
+      account_link_required: "You already have an account with this email. Enter its password once to connect them."
       account_locked: "Your account is locked after too many attempts. Check your email to unlock it, or try again in an hour."
       invalid_refresh_token: "Your session has ended. Please sign in again."
       rate_limited: "Too many attempts. Please wait a moment and try again."
@@ -18,6 +22,8 @@ en:
       idempotency_key_in_progress: "This request is still being processed."
       invalid_upload: "That image can't be uploaded."
       forbidden: "You can't do that."
+    social:
+      default_first_name: "Runner"
     uploads:
       checksum_missing: "is missing"
       bad_purpose: "is not a supported upload"

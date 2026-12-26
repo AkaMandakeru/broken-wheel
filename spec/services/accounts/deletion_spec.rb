@@ -81,6 +81,7 @@ RSpec.describe Accounts::Deletion do
     user.device_tokens.create!(token: "ExponentPushToken[#{user.id}]", platform: "expo")
     user.idempotency_keys.create!(key: "k1", request_digest: "d")
     ApiSession.start!(user)
+    user.user_identities.create!(provider: "google", uid: "g-1")
 
     { founded: founded, lonely: lonely, joined: joined, event: event, friends_post: friends_post,
       season_participation: season_participation, closed_report: closed }

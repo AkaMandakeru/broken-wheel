@@ -72,6 +72,7 @@ Rails.application.routes.draw do
       namespace :auth do
         post   "register", to: "registrations#create"
         post   "login",    to: "sessions#create"
+        post   "social",   to: "social_sessions#create"
         post   "refresh",  to: "sessions#refresh"
         delete "logout",   to: "sessions#destroy"
         post   "password", to: "passwords#create"

@@ -327,6 +327,86 @@ paths:
           description: signed out
         '401':
           description: not signed in
+  "/api/v1/auth/social":
+    post:
+      summary: Sign in with Google or Apple
+      tags:
+      - Auth
+      description: |
+        Creates the account on the first sign-in. If the email already has an account, answers 409
+        `account_link_required`: send the same request again with that account's `password` to connect them.
+        Offer only the providers listed in `/config` `social_providers`.
+      security: []
+      parameters: []
+      responses:
+        '201':
+          description: signed in
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - data
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/session"
+        '401':
+          description: invalid token, or wrong password when connecting
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/error"
+        '409':
+          description: the email already has an account
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/error"
+        '422':
+          description: the provider hasn't verified the email
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/error"
+        '503':
+          description: the provider is not set up or not reachable
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/error"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - provider
+              - id_token
+              properties:
+                provider:
+                  type: string
+                  enum:
+                  - google
+                  - apple
+                id_token:
+                  type: string
+                nonce:
+                  type: string
+                  description: Required for Apple, which must be given its SHA-256
+                    (hex)
+                first_name:
+                  type: string
+                  description: Apple shares the name only with the app, once
+                last_name:
+                  type: string
+                password:
+                  type: string
+                  description: Connects an existing account with the same email
+                device_name:
+                  type: string
+                platform:
+                  type: string
+                  example: android
   "/api/v1/blocks":
     get:
       summary: Players the viewer has blocked, most recent first
@@ -868,6 +948,7 @@ paths:
                     - features_version
                     - locales
                     - default_locale
+                    - social_providers
                     - links
                     properties:
                       min_supported_version:
@@ -942,6 +1023,13 @@ paths:
                           type: string
                       default_locale:
                         type: string
+                      social_providers:
+                        type: array
+                        items:
+                          type: string
+                          enum:
+                          - google
+                          - apple
                       links:
                         type: object
                         additionalProperties:
