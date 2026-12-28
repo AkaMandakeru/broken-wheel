@@ -1,0 +1,24 @@
+<%# Small abstract drawings for the feature cards. locals: name. %>
+<svg viewBox="0 0 240 72" preserveAspectRatio="xMinYMid" class="h-16 w-full" fill="none" aria-hidden="true">
+  <% case name when "challenges" %>
+    <% [ [ 12, 220, "#FC4C02" ], [ 36, 150, "#0A5BD8" ], [ 60, 84, "#F9B000" ] ].each do |y, length, color| %>
+      <path d="M6 <%= y %>H234" stroke="#0a1020" stroke-opacity=".1" stroke-width="10" stroke-linecap="round"/>
+      <path d="M6 <%= y %>H<%= length %>" stroke="<%= color %>" stroke-width="10" stroke-linecap="round"/>
+    <% end %>
+  <% when "battle_pass" %>
+    <path d="M18 54 72 42l50-6 50-14 50-10" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+    <% [ [ 18, 54, 8 ], [ 72, 42, 9 ], [ 122, 36, 10 ], [ 172, 22, 11 ], [ 220, 14, 12 ] ].each do |x, y, r| %>
+      <circle cx="<%= x %>" cy="<%= y %>" r="<%= r %>" fill="#fff"/>
+    <% end %>
+  <% when "community" %>
+    <% [ [ 34, "#FC4C02" ], [ 72, "#F9B000" ], [ 110, "#0A5BD8" ], [ 148, "#FC4C02" ], [ 186, "#0A5BD8" ] ].each do |x, color| %>
+      <circle cx="<%= x %>" cy="36" r="26" fill="<%= color %>" stroke="#fff" stroke-width="5"/>
+    <% end %>
+  <% when "achievements" %>
+    <% [ [ 40, "#C77B30" ], [ 112, "#AEB9CC" ], [ 184, "#F9B000" ] ].each do |x, color| %>
+      <path d="M<%= x - 16 %> 0h12l12 26h-12zM<%= x + 16 %> 0h-12l-12 26h12z" fill="#0A5BD8"/>
+      <circle cx="<%= x %>" cy="46" r="22" fill="<%= color %>"/>
+      <circle cx="<%= x %>" cy="46" r="14" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+    <% end %>
+  <% end %>
+</svg>

@@ -1,0 +1,62 @@
+<%# The public campaign pages. Deliberately without the app layout's icon kit,
+    CDN stylesheets and import map: most visitors arrive on a phone, from an ad.
+
+    Pages set :title, :description, :social_image, :page_event and, when they
+    belong to a season, :campaign. %>
+<!DOCTYPE html>
+<html lang="<%= I18n.locale == :pt ? "pt-BR" : I18n.locale %>" class="landing">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title><%= content_for(:title) %></title>
+    <meta name="description" content="<%= content_for(:description) %>">
+    <link rel="canonical" href="<%= landing_canonical_url %>">
+    <% I18n.available_locales.each do |locale| %>
+      <link rel="alternate" hreflang="<%= locale %>" href="<%= landing_canonical_url(locale: locale) %>">
+    <% end %>
+    <link rel="alternate" hreflang="x-default" href="<%= landing_canonical_url(locale: :pt) %>">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Broken Wheels">
+    <meta property="og:title" content="<%= content_for(:title) %>">
+    <meta property="og:description" content="<%= content_for(:description) %>">
+    <meta property="og:url" content="<%= landing_canonical_url %>">
+    <meta property="og:locale" content="<%= t("landing.meta.og_locale") %>">
+    <meta property="og:image" content="<%= landing_base_url + image_path(content_for(:social_image)) %>">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<%= content_for(:title) %>">
+    <meta name="twitter:description" content="<%= content_for(:description) %>">
+    <meta name="twitter:image" content="<%= landing_base_url + image_path(content_for(:social_image)) %>">
+
+    <meta name="application-name" content="Broken Wheels">
+    <meta name="theme-color" content="#0a1020">
+    <%= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <%= yield :head %>
+    <%= stylesheet_link_tag "tailwind" %>
+    <%= javascript_include_tag "landing", type: "module" %>
+  </head>
+
+  <%= tag.body class: "bg-night text-white antialiased overflow-x-hidden",
+               data: { page_event: content_for(:page_event), campaign: content_for(:campaign), events_url: landing_events_path,
+                       ga_id: LandingConfig.google_analytics_id, pixel_id: LandingConfig.meta_pixel_id } do %>
+    <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-night"><%= t("landing.nav.skip") %></a>
+    <%= render "landing/nav" %>
+
+    <main id="conteudo">
+      <% if (message = alert || notice) %>
+        <p class="bg-white px-5 pb-3 pt-20 text-center text-sm font-medium text-night" role="alert"><%= message %></p>
+      <% end %>
+      <%= yield %>
+    </main>
+
+    <%= render "landing/footer" %>
+    <%= render "landing/consent" if LandingConfig.third_party_tracking? %>
+  <% end %>
+</html>

@@ -1,0 +1,50 @@
+<% link = "inline-flex min-h-11 items-center text-white/80 transition-colors hover:text-white" %>
+<% utm = utm_params.symbolize_keys %>
+<footer class="border-t border-white/10 bg-night">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-6 md:grid-cols-[1.6fr_1fr_1fr]">
+    <div>
+      <div class="flex items-center gap-3">
+        <%= image_tag "landing/logo/mark-96.webp", alt: "", width: 48, height: 48, loading: "lazy", class: "h-12 w-12" %>
+        <span class="text-lg font-extrabold">Broken Wheels</span>
+      </div>
+      <p class="mt-4 max-w-xs text-white/75"><%= t("landing.footer.tagline") %></p>
+    </div>
+
+    <nav aria-label="<%= t("landing.footer.sections") %>">
+      <ul>
+        <% { features: "recursos", app: "app", how: "como-funciona", community: "comunidade", faq: "faq" }.each do |key, anchor| %>
+          <li><%= link_to t("landing.nav.#{key}"), root_path(**utm, anchor: anchor), class: link %></li>
+        <% end %>
+        <% CampaignSeason.all.each do |campaign| %>
+          <li><%= link_to t("landing.nav.season", number: campaign.number), campaign_season_path(campaign.number, utm), class: link %></li>
+        <% end %>
+      </ul>
+    </nav>
+
+    <nav aria-label="<%= t("landing.footer.more") %>">
+      <ul>
+        <% if LandingConfig.play_store_url %>
+          <li><%= render("landing/play_link", placement: "footer", css: link) { t("landing.footer.google_play") } %></li>
+        <% end %>
+        <% if LandingConfig.instagram_url %>
+          <li><%= link_to LandingConfig.instagram_url, class: "#{link} gap-2", rel: "noopener" do %><%= landing_icon("instagram", css: "h-5 w-5") %><%= t("landing.footer.instagram") %><% end %></li>
+        <% end %>
+        <li><%= link_to t("landing.footer.privacy"), LegalLinks.all[:privacy_policy], class: link, rel: "noopener" %></li>
+        <li><%= link_to t("landing.footer.terms"), LegalLinks.all[:terms], class: link, rel: "noopener" %></li>
+        <% if LandingConfig.third_party_tracking? %>
+          <li><button type="button" class="<%= link %> cursor-pointer" data-consent-open><%= t("landing.footer.cookies") %></button></li>
+        <% end %>
+        <li class="flex gap-5" aria-label="<%= t("landing.footer.language") %>">
+          <% { pt: "Português", en: "English" }.each do |locale, name| %>
+            <%= link_to name, url_for(**utm, locale: locale), lang: locale, hreflang: locale, class: "#{link} #{"font-bold text-white" if I18n.locale == locale}", "aria-current": ("true" if I18n.locale == locale) %>
+          <% end %>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="mx-auto flex max-w-6xl flex-col gap-1 border-t border-white/10 px-5 py-6 text-sm text-white/70 sm:flex-row sm:justify-between sm:px-6">
+    <p>&copy; <%= Date.current.year %> Broken Wheels. <%= t("landing.footer.rights") %></p>
+    <p><%= t("landing.footer.made_by_html") %></p>
+  </div>
+</footer>

@@ -1,0 +1,21 @@
+<% link = "rounded-lg px-3 py-3 text-sm font-semibold text-white/85 transition-colors hover:text-white" %>
+<header class="fixed inset-x-0 top-0 z-50 bg-night/85 backdrop-blur">
+  <nav class="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:px-6" aria-label="<%= t("landing.nav.label") %>">
+    <%= link_to root_path(utm_params), class: "mr-auto flex min-h-12 items-center gap-2.5", "aria-label": t("landing.nav.home") do %>
+      <%= image_tag "landing/logo/mark-96.webp", alt: "", width: 40, height: 40, class: "h-10 w-10" %>
+      <span class="text-base font-extrabold tracking-tight max-[359px]:hidden sm:text-lg">Broken Wheels</span>
+    <% end %>
+
+    <div class="hidden items-center md:flex">
+      <%= link_to t("landing.nav.features"), root_path(**utm_params.symbolize_keys, anchor: "recursos"), class: link %>
+      <%= link_to t("landing.nav.how"), root_path(**utm_params.symbolize_keys, anchor: "como-funciona"), class: link %>
+      <%= link_to t("landing.nav.seasons"), root_path(**utm_params.symbolize_keys, anchor: "temporadas"), class: link %>
+      <%= link_to t("landing.nav.faq"), root_path(**utm_params.symbolize_keys, anchor: "faq"), class: link %>
+    </div>
+
+    <%= link_to t("landing.nav.log_in"), new_user_session_path, class: link %>
+    <%= render "landing/play_link", placement: "nav", css: "inline-flex min-h-11 items-center rounded-xl bg-white px-4 text-sm font-bold text-night transition-colors hover:bg-white/85" do %>
+      <%= t("landing.nav.download") %>
+    <% end %>
+  </nav>
+</header>

@@ -1,0 +1,8 @@
+<%# Only rendered when a third-party tag is configured; landing.js shows it. %>
+<section id="consent" hidden aria-label="<%= t("landing.consent.label") %>" class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-2xl bg-white p-5 text-night shadow-2xl">
+  <p><%= t("landing.consent.body") %> <%= link_to t("landing.consent.policy"), LegalLinks.all[:privacy_policy], class: "underline", rel: "noopener" %></p>
+  <div class="mt-4 grid grid-cols-2 gap-3 sm:flex">
+    <button type="button" data-consent="denied" class="min-h-12 cursor-pointer rounded-xl border border-night/30 px-6 font-bold"><%= t("landing.consent.decline") %></button>
+    <button type="button" data-consent="granted" class="min-h-12 cursor-pointer rounded-xl border border-night/30 px-6 font-bold"><%= t("landing.consent.accept") %></button>
+  </div>
+</section>

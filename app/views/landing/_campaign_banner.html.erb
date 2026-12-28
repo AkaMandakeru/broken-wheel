@@ -1,0 +1,25 @@
+<%# The season being promoted. locals: campaign. Everything on it comes from the
+    campaign, so the next season needs no change here. %>
+<div class="relative isolate overflow-hidden rounded-3xl bg-night text-white" data-reveal>
+  <%= render "landing/backdrop", name: "seasons/#{campaign.slug}", alt: campaign.image_alt, css: "-z-20" %>
+  <div class="absolute inset-0 -z-10 bg-linear-to-t from-night via-night/80 to-night/20 md:bg-linear-to-r md:via-night/70 md:to-transparent"></div>
+
+  <div class="flex min-h-[42rem] flex-col justify-end p-6 sm:p-10 md:min-h-[30rem] md:max-w-2xl md:justify-center">
+    <p class="font-bold"><%= t("landing.nav.season", number: campaign.number) %> · <%= campaign_dates(campaign) %></p>
+    <h3 class="mt-3 text-balance text-4xl leading-none font-black tracking-tight uppercase sm:text-6xl"><%= campaign.name %></h3>
+    <p class="mt-4 text-lg text-white/90"><%= campaign.slogan %></p>
+
+    <ul class="mt-6 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+      <% { weekly: "calendar-range", monthly: "calendar-days", battle_pass: "layers", rewards: "gift", achievements: "award" }.each do |key, icon| %>
+        <li class="flex items-center gap-3 font-medium"><%= landing_icon(icon, css: "h-5 w-5 shrink-0 text-amber-400") %><%= t("landing.season.highlights.#{key}") %></li>
+      <% end %>
+    </ul>
+
+    <div class="mt-8">
+      <%= link_to campaign_season_path(campaign.number, utm_params), class: "landing-button landing-button-primary w-full sm:w-auto",
+            data: { track: "season_cta_click", placement: "season_banner" } do %>
+        <%= t("landing.season.cta", number: campaign.number) %><%= landing_icon("arrow-right", css: "h-5 w-5 shrink-0") %>
+      <% end %>
+    </div>
+  </div>
+</div>

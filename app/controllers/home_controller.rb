@@ -1,9 +1,10 @@
 # frozen_string_literal: true
 
 class HomeController < ApplicationController
-  skip_before_action :authenticate_user!, raise: false
+  include LandingPage
 
   def index
+    @campaign = CampaignSeason.featured
     return unless user_signed_in?
 
     # Feature-aware, and never a redirect back to this action: with everything

@@ -1,0 +1,11 @@
+<%# A full-bleed photo with its portrait crop for phones. locals: name (path
+    under landing/, without the size), alt, and priority for the one above the
+    fold. Expects <name>-tall, -wide-1280 and -wide.webp. %>
+<% priority = local_assigns.fetch(:priority, false) %>
+<picture>
+  <source media="(max-width: 767px)" srcset="<%= image_path("landing/#{name}-tall.webp") %>">
+  <%= image_tag "landing/#{name}-wide.webp", alt: alt, width: 2172, height: 724,
+        srcset: { "landing/#{name}-wide-1280.webp" => "1280w", "landing/#{name}-wide.webp" => "2172w" }, sizes: "100vw",
+        loading: (priority ? "eager" : "lazy"), fetchpriority: ("high" if priority), decoding: "async",
+        class: "absolute inset-0 h-full w-full object-cover #{local_assigns[:css]}" %>
+</picture>

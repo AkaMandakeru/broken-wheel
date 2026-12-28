@@ -1,0 +1,16 @@
+<%# The closing call to action. locals: title, body, label, placement. %>
+<section class="relative isolate overflow-hidden">
+  <%= image_tag "landing/community/summit-victory.webp", alt: "", width: 1080, height: 724, loading: "lazy", decoding: "async",
+        class: "absolute inset-0 -z-20 h-full w-full object-cover object-[100%_0%] md:object-[78%_0%]" %>
+  <div class="absolute inset-0 -z-10 bg-linear-to-t from-night via-night/70 to-night/20 md:bg-linear-to-r md:from-night/90 md:via-night/60 md:to-transparent"></div>
+
+  <div class="mx-auto flex min-h-[40rem] max-w-6xl flex-col justify-end px-5 py-14 sm:px-6 md:min-h-[36rem] md:justify-center">
+    <div class="max-w-xl" data-reveal>
+      <%= image_tag "landing/logo/mark-256.webp", alt: "Broken Wheels", width: 80, height: 80, loading: "lazy", class: "h-20 w-20" %>
+      <h2 class="landing-title mt-6 sm:text-6xl"><%= title %></h2>
+      <p class="mt-4 text-lg text-white/90"><%= body %></p>
+      <div class="mt-8 grid sm:inline-grid"><%= render "landing/play_button", label: label, placement: placement %></div>
+      <p class="mt-4 text-sm text-white/85"><%= t("landing.cta.ios_note") %></p>
+    </div>
+  </div>
+</section>

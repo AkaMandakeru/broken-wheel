@@ -1,0 +1,5 @@
+<%# The main call to action. locals: label, placement. %>
+<%= render "landing/play_link", placement: placement, css: "landing-button landing-button-primary" do %>
+  <%= landing_icon("play-store", css: "h-6 w-6 shrink-0") %>
+  <span class="text-balance"><%= label %></span>
+<% end %>

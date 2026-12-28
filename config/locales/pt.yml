@@ -339,7 +339,6 @@ pt:
       denied: "As notificações estão bloqueadas nas configurações do navegador."
       unsupported: "Seu navegador não suporta notificações push."
 
-  # Home (página inicial)
   appearances:
     show:
       title: "Aparência"
@@ -366,87 +365,6 @@ pt:
       unavailable: "Você ainda não desbloqueou isso."
       claimed: "Resgatado. Agora é seu."
       already_owned: "Você já tem esse."
-
-  home:
-    meta:
-      title: "Broken Wheels — Transforme corrida em jogo"
-    hero:
-      badge: "Powered by Strava"
-      title_lead: "Seu treino acontece no Strava."
-      title_accent: "Sua jornada acontece aqui."
-      subtitle: "Transforme corridas reais em XP, conquistas, temporadas, rankings e desafios com amigos."
-      cta_primary: "Comece sua jornada"
-      cta_secondary: "Ver demo"
-      cta_authenticated: "Ir para sua temporada"
-      note: "Conecte sua primeira corrida em menos de 2 minutos."
-      profile:
-        alt: "Tela de perfil do corredor"
-        name: "Jean Silva"
-        level: "Nível 14"
-        xp_label: "XP semanal"
-        streak: "8 semanas seguidas"
-        distance: "248 km"
-        rank: "Top 12%"
-        achievements: "6 conquistas"
-    how:
-      title: "Continue correndo. A gente transforma em jogo."
-      feed_alt: "Feed de atividades"
-      synced: "Sincronizado do Strava"
-      steps:
-        connect:
-          title: "Conecte"
-          body: "Importe corridas do Strava e de apps fitness."
-        progress:
-          title: "Evolua"
-          body: "Ganhe XP, desbloqueie títulos e conquistas."
-        compete:
-          title: "Compita"
-          body: "Suba no ranking e desafie amigos."
-    loop:
-      title: "Cada corrida desbloqueia algo."
-      achievements_alt: "Conquistas"
-      steps:
-        - "Corra"
-        - "Ganhe XP"
-        - "Desbloqueie"
-        - "Compartilhe"
-        - "Repita"
-      examples:
-        - "Primeiros 100km"
-        - "Madrugador"
-        - "Fera Matinal"
-    clubs:
-      eyebrow: "Clubes"
-      title: "Correr é melhor em grupo."
-      subtitle: "Crie clubes, cumpra metas e suba juntos."
-      club_alt: "Tela do clube"
-      members: "membros"
-      weekly_goal: "Meta da semana"
-      example_progress: "500 / 1000 km"
-      leaderboard: "Ranking"
-    seasons:
-      eyebrow: "Temporadas"
-      label: "Temporada atual"
-      title: "Uma nova temporada todo mês."
-      subtitle: "Complete objetivos e desbloqueie recompensas."
-      season_alt: "Progresso da temporada"
-      tier: "Nível da temporada"
-      rank: "Sua posição"
-    share:
-      title: "Mostre seu progresso."
-      subtitle: "Gere cards de corredor para compartilhar."
-      card_alt: "Card do corredor"
-      instagram: "Instagram"
-      stories: "Stories"
-      card:
-        name: "Jean Silva"
-        distance: "248 km"
-        streak: "8 semanas seguidas"
-        title: "Caçador de Trilhas"
-    cta:
-      title: "Comece sua jornada."
-      subtitle: "Conecte sua primeira corrida em menos de 2 minutos."
-      button: "Começar grátis"
 
   # PWA
   pwa:

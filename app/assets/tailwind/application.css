@@ -76,3 +76,92 @@
     @apply block text-sm font-medium text-neutral-800 dark:text-neutral-200 mb-1.5;
   }
 }
+
+/* --- Landing pages (layouts/landing) -------------------------------------- */
+
+@theme {
+  --color-night: #0a1020;
+  --color-night-raised: #141c30;
+}
+
+@layer components {
+  .landing-title {
+    @apply text-balance text-[2rem] leading-[1.08] font-black tracking-tight sm:text-5xl;
+  }
+
+  /* White on the brand orange only has enough contrast as large bold text, so
+     these stay at 19px or more. */
+  .landing-button {
+    @apply inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl px-6 py-3 text-center text-[1.1875rem] leading-tight font-bold transition-colors duration-200;
+  }
+
+  .landing-button-primary {
+    @apply bg-brand-orange text-white hover:bg-brand-orange-hover;
+  }
+
+  .landing-button-ghost {
+    @apply border border-white/40 bg-night/40 text-white hover:bg-white/15;
+  }
+
+  .landing-button[aria-disabled="true"] {
+    @apply cursor-not-allowed;
+  }
+
+  .landing :focus-visible {
+    outline: 3px solid var(--color-brand-orange);
+    outline-offset: 3px;
+  }
+
+  .landing-faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .landing-faq details[open] summary svg {
+    rotate: 180deg;
+  }
+
+  .landing-screens {
+    scrollbar-width: none;
+  }
+
+  .landing-screens::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .landing-phone {
+      transform: perspective(700px) rotateY(var(--tilt, 0deg));
+      transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .landing-phone:hover {
+      transform: perspective(700px) rotateY(0deg) translateY(-8px);
+    }
+  }
+
+  /* Sections ease in as they are reached. Only once the script is running, so
+     nothing can stay hidden without it. */
+  @media (prefers-reduced-motion: no-preference) {
+    .landing {
+      scroll-behavior: smooth;
+    }
+
+    .landing-js [data-reveal] {
+      opacity: 0;
+      translate: 0 20px;
+      transition: opacity 600ms ease-out, translate 600ms ease-out;
+    }
+
+    .landing-js [data-reveal].is-visible {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .landing-phone,
+    .landing-phone:hover {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,18 @@
+# Seasons with a public campaign page at /season-<number>.
+#
+# To promote a new season:
+#   1. Add an entry here.
+#   2. Add its texts under landing.campaigns.season_<number> in
+#      config/locales/landing/{pt,en}.yml.
+#   3. Add season-<number>-{wide,wide-1280,tall}.webp to
+#      app/assets/images/landing/seasons and season-<number>.jpg to .../social.
+#   4. Point `featured` at it, to show it on the landing page.
+#
+# The challenges and rewards on the page come from the game itself: the Season
+# record that starts and ends on the same dates, once it has been imported.
+shared:
+  featured: 1
+  seasons:
+    - number: 1
+      starts_on: "2027-01-01"
+      ends_on: "2027-01-31"

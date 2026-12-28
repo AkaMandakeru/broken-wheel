@@ -9,6 +9,13 @@ Rails.application.routes.draw do
 
   root "home#index"
 
+  # Public campaign pages, one per entry in config/campaign_seasons.yml. Not to
+  # be confused with /seasons/:id, the in-game season.
+  get "season-:number", to: "campaign_seasons#show", as: :campaign_season,
+                        constraints: { number: /\d+/ }, format: false
+  post "landing/events", to: "landing_events#create", as: :landing_events
+  get "sitemap.xml", to: "sitemaps#show", as: :sitemap, format: false, defaults: { format: :xml }
+
   get "profile", to: "profiles#show"
   get "profile/edit", to: "profiles#edit", as: :edit_profile
   get   "profile/appearance", to: "appearances#show",   as: :profile_appearance

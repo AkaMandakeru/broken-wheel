@@ -1,0 +1,10 @@
+<%# Every link to Google Play. locals: placement (which button, for analytics),
+    css. Takes its content as a block.
+
+    Until PLAY_STORE_URL is set there is nowhere to go, so it renders as a
+    disabled link instead of one that jumps to the top of the page. %>
+<% if (href = play_store_href) %>
+  <%= link_to href, class: css, rel: "noopener", data: { track: "play_store_click", placement: placement } do %><%= yield %><% end %>
+<% else %>
+  <a role="link" aria-disabled="true" title="<%= t("landing.play.unavailable") %>" class="<%= css %>"><%= yield %></a>
+<% end %>

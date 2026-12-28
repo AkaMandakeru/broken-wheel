@@ -1,0 +1,19 @@
+<%# A phone showing one app screen. locals: key (see LandingHelper::SCREENSHOTS),
+    icon, tilt (CSS angle). To replace a placeholder, add the screenshot as
+    app/assets/images/landing/screenshots/<key>.webp — nothing to change here. %>
+<% label = t("landing.screens.items.#{key}") %>
+<figure class="w-[62vw] max-w-[250px] shrink-0 snap-center lg:w-auto lg:max-w-none">
+  <div class="landing-phone rounded-[2.25rem] bg-black p-2 shadow-2xl shadow-black/60 ring-1 ring-white/20" style="--tilt: <%= tilt %>">
+    <div class="relative aspect-[720/1569] overflow-hidden rounded-[1.8rem] bg-night-raised">
+      <% if (screenshot = landing_screenshot(key)) %>
+        <%= image_tag screenshot, alt: label, width: 720, height: 1569, loading: "lazy", decoding: "async", class: "h-full w-full object-cover object-top" %>
+      <% else %>
+        <div class="flex h-full flex-col items-center justify-center gap-4 bg-linear-to-b from-[#22304f] to-night-raised px-5 text-center" data-placeholder="<%= key %>">
+          <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-white"><%= landing_icon(icon, css: "h-8 w-8") %></span>
+          <span class="text-sm text-white/75"><%= t("landing.screens.placeholder") %></span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  <figcaption class="mt-5 text-center font-semibold"><%= label %></figcaption>
+</figure>

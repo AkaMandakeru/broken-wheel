@@ -22,6 +22,23 @@ class Analytics
     Rails.logger.error("Analytics.track failed: #{e.class}: #{e.message}")
   end
 
+  # An event from someone who is not signed in — the landing pages. `visit_id`
+  # is a random id that lasts one browser tab, so PostHog is told not to build
+  # a person from it, nor to locate the visitor from our server's address.
+  def self.track_anonymous(visit_id:, event:, properties: {})
+    AnalyticsEvent.create!(event_name: event, properties: properties.merge(visit_id: visit_id))
+
+    if defined?(POSTHOG_CLIENT) && POSTHOG_CLIENT
+      POSTHOG_CLIENT.capture(
+        distinct_id: visit_id,
+        event: event,
+        properties: properties.merge("$process_person_profile" => false, "$geoip_disable" => true)
+      )
+    end
+  rescue StandardError => e
+    Rails.logger.error("Analytics.track_anonymous failed: #{e.class}: #{e.message}")
+  end
+
   def self.identify(user:)
     return unless defined?(POSTHOG_CLIENT) && POSTHOG_CLIENT
 
