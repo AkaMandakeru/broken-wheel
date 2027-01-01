@@ -1148,6 +1148,27 @@ en:
     share_workout:
       title: "Share it"
       description: "Post a workout to the timeline."
+    s1_daily_2km:
+      title: "Run 2 km"
+      description: "Run a total of 2 km today."
+    s1_daily_3km:
+      title: "Run 3 km"
+      description: "Run a total of 3 km today."
+    s1_daily_5km:
+      title: "Run 5 km"
+      description: "Run a total of 5 km today."
+    s1_daily_longest_3km:
+      title: "3 km in one go"
+      description: "Finish a single activity of 3 km or more today."
+    s1_daily_1_activity:
+      title: "One activity"
+      description: "Log at least one activity today."
+    s1_daily_active_day:
+      title: "Active day"
+      description: "Work out today and keep moving."
+    s1_daily_beat_yesterday:
+      title: "Beat yesterday"
+      description: "Run further than you did the day before."
 
   # Cosmetics
   cosmetics:

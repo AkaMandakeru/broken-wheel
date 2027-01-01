@@ -1139,6 +1139,27 @@ pt:
     share_workout:
       title: "Compartilhe"
       description: "Publique um treino na timeline."
+    s1_daily_2km:
+      title: "Corra 2 km"
+      description: "Complete 2 km de corrida hoje."
+    s1_daily_3km:
+      title: "Corra 3 km"
+      description: "Complete 3 km de corrida hoje."
+    s1_daily_5km:
+      title: "Corra 5 km"
+      description: "Complete 5 km de corrida hoje."
+    s1_daily_longest_3km:
+      title: "3 km de uma vez"
+      description: "Faça uma única atividade de 3 km ou mais hoje."
+    s1_daily_1_activity:
+      title: "Uma atividade"
+      description: "Registre pelo menos uma atividade hoje."
+    s1_daily_active_day:
+      title: "Dia ativo"
+      description: "Treine hoje e mantenha o movimento."
+    s1_daily_beat_yesterday:
+      title: "Supere ontem"
+      description: "Corra mais do que no dia anterior."
 
   # Cosméticos
   cosmetics:
