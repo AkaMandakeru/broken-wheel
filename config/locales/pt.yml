@@ -1389,7 +1389,7 @@ pt:
       title: "Subiu de nível! ⚡"
       body: "Você alcançou o nível %{level} em %{season}."
     workout_xp:
-      title: "Treino importado 💪"
+      title: "Treino registrado 💪"
       body: "Você ganhou %{xp} XP!"
 
   flashes:

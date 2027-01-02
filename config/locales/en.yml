@@ -1397,7 +1397,7 @@ en:
       title: "Level up! ⚡"
       body: "You reached level %{level} in %{season}."
     workout_xp:
-      title: "Workout imported 💪"
+      title: "Workout logged 💪"
       body: "You earned %{xp} XP!"
 
   # Flash messages set by controllers
